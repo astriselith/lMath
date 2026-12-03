@@ -1,2 +1,13 @@
-/.vscode
-/all
+# Build artifacts from the root and test Makefiles
+/build/
+/tests/vk_test/build/
+
+# Compiled artifacts created outside the build directories
+*.o
+*.d
+*.a
+*.so
+*.dylib
+*.dll
+*.exe
+*.spv
