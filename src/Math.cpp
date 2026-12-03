@@ -3,6 +3,13 @@
 #include <chrono>
 #include <climits>
 
+#ifndef __SIZEOF_INT128__
+    #include <boost/multiprecision/cpp_int.hpp>
+    using __uint128_t = boost::multiprecision::uint128_t;
+#else
+    using __uint128_t = unsigned __int128;
+#endif
+
 double Math::sqrt(double x) { return std::sqrt(x); }
 double Math::rsqrt(double x) { return 1.0 / std::sqrt(x); }
 double Math::cbrt(double x) { return std::cbrt(x); }

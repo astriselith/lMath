@@ -1,13 +1,25 @@
-# Build artifacts from the root and test Makefiles
-/build/
-/tests/vk_test/build/
+# Build directories
+build/
+cmake-build-*/
 
-# Compiled artifacts created outside the build directories
+# Compiled artifacts
 *.o
-*.d
+*.obj
 *.a
 *.so
+*.so.*
 *.dylib
 *.dll
 *.exe
-*.spv
+*.out
+*.d
+
+# CMake generated files
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+
+# IDE and OS files
+.idea/
+.DS_Store
+Thumbs.db
