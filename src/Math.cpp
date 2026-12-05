@@ -165,14 +165,6 @@ std::uint64_t Math::xorshift64_star(std::uint64_t &state) {
   return state * XORSHIFT64_STAR;
 }
 
-std::uint64_t Math::randomBellow(std::uint64_t &state, std::uint64_t bound) {
-  const std::uint64_t threshold = (std::uint64_t(0) - bound) % bound;
-  for (;;) {
-    const std::uint64_t value = Math::xorshift64_star(state);
-    if (value >= threshold)
-      return value % bound;
-  }
-}
 int Math::random() {
   std::uint64_t nanos = static_cast<std::uint64_t>(
       std::chrono::high_resolution_clock::now().time_since_epoch().count());
@@ -193,6 +185,12 @@ int Math::randomRange(int min, int max) {
   return static_cast<int>(static_cast<std::int64_t>(min) +
                           static_cast<std::int64_t>(offset));
 }
+std::uint64_t Math::randomBellow(std::uint64_t bound) {
+  std::uint64_t nanos = static_cast<std::uint64_t>(
+      std::chrono::high_resolution_clock::now().time_since_epoch().count());
+  std::uint64_t seed = nanos == 0 ? NZ_SEED : nanos;
+  return randomBellow(seed, bound);
+}
 
 int Math::random(std::uint64_t &seed) {
   return static_cast<int>(xorshift64_star(seed) >> 63);
@@ -207,4 +205,12 @@ int Math::randomRange(std::uint64_t &seed, int min, int max) {
   const std::uint64_t offset = randomBellow(seed, range);
   return static_cast<int>(static_cast<std::int64_t>(min) +
                           static_cast<std::int64_t>(offset));
+}
+std::uint64_t Math::randomBellow(std::uint64_t &state, std::uint64_t bound) {
+  const std::uint64_t threshold = (std::uint64_t(0) - bound) % bound;
+  for (;;) {
+    const std::uint64_t value = Math::xorshift64_star(state);
+    if (value >= threshold)
+      return value % bound;
+  }
 }
