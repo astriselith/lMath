@@ -61,6 +61,9 @@ public:
     static constexpr double MAX_FLOAT = FLT_MAX;
     static constexpr double MIN_FLOAT = FLT_MIN;
 
+    static constexpr std::uint64_t NZ_SEED = UINT64_C(0x9e3779b97f4a7c15);
+    static constexpr std::uint64_t XORSHIFT64_STAR = UINT64_C(0x2545F4914F6CDD1D);
+
     static double sqrt(double x);
     static double rsqrt(double x);
     static double cbrt(double x);
@@ -138,6 +141,10 @@ public:
     static double nextafter(double from, double to);
     static int nextafter(int from, int to);
     static std::int64_t nextafter(std::int64_t from, std::int64_t to);
+
+    static std::uint64_t xorshift64_star(std::uint64_t& state);
+
+    static std::uint64_t randomBellow(std::uint64_t& state, std::uint64_t bound);
 
     static int random();
     static int randomRange(int min, int max);
