@@ -185,6 +185,7 @@ int Math::randomRange(int min, int max) {
   return static_cast<int>(static_cast<std::int64_t>(min) +
                           static_cast<std::int64_t>(offset));
 }
+
 std::uint64_t Math::randomBellow(std::uint64_t bound) {
   std::uint64_t nanos = static_cast<std::uint64_t>(
       std::chrono::high_resolution_clock::now().time_since_epoch().count());
@@ -206,6 +207,7 @@ int Math::randomRange(std::uint64_t &seed, int min, int max) {
   return static_cast<int>(static_cast<std::int64_t>(min) +
                           static_cast<std::int64_t>(offset));
 }
+
 std::uint64_t Math::randomBellow(std::uint64_t &state, std::uint64_t bound) {
   const std::uint64_t threshold = (std::uint64_t(0) - bound) % bound;
   for (;;) {
