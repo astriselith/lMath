@@ -1,4 +1,5 @@
 #pragma once
+
 #include "Math.hpp"
 
 class Vector2 final {

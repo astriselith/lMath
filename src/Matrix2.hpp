@@ -33,6 +33,7 @@ public:
   static void _determinant(const Matrix2 &a, double &out);
   static void _trace(const Matrix2 &a, double &out);
 
+  static void _equals(const Matrix2 &a, const Matrix2 &b, bool &out);
   static void _toArray(const Matrix2 &a, double *arr);
 
   static Matrix2 sum(const Matrix2 &a, const Matrix2 &b);
@@ -53,6 +54,7 @@ public:
   static double determinant(const Matrix2 &a);
   static double trace(const Matrix2 &a);
 
+  static bool equals(const Matrix2 &a, const Matrix2 &b);
   static double *toArray(const Matrix2 &a);
 
   Matrix2 sum(const Matrix2 &o) const { return Matrix2::sum(*this, o); }
@@ -68,6 +70,7 @@ public:
   double determinant() const { return Matrix2::determinant(*this); }
   double trace() const { return Matrix2::trace(*this); }
 
+  bool equals(const Matrix2 &a) { return Matrix2::equals(*this, a); }
   double *toArray() const { return Matrix2::toArray(*this); }
 
   Matrix2 operator+(const Matrix2 &o) const;

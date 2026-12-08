@@ -1,8 +1,18 @@
 #pragma once
+
 #include <cfloat>
 #include <climits>
 #include <cstdint>
 #include <limits>
+
+// Controls inline optimization in statement level
+#if defined(__clang__)
+// Inline optimization in statement level: has effect now
+#define inlining [[clang::always_inline]]
+#else
+// Inline optimization in statement level: has no effect now
+#define inlining
+#endif
 
 class Math final {
 public:
@@ -93,7 +103,7 @@ public:
     static constexpr int ZYXW_INDEX[4] = {2, 1, 0, 3};
     static constexpr int WZYX_INDEX[4] = {3, 2, 1, 0};
 
-    static  const int* format(int type);
+    static const int *format(int type);
   };
 
   static constexpr std::uint64_t NZ_SEED = UINT64_C(0x9e3779b97f4a7c15);

@@ -1,4 +1,5 @@
 #include "Matrix2.hpp"
+#include "Math.hpp"
 
 Matrix2::Matrix2(double m00_, double m01_, double m10_, double m11_)
     : m00(m00_), m01(m01_), m10(m10_), m11(m11_) {}
@@ -65,9 +66,9 @@ void Matrix2::_transpose(const Matrix2 &a, Matrix2 &out) {
 
 void Matrix2::_inverse(const Matrix2 &a, Matrix2 &out) {
   double det;
-  Matrix2::_determinant(a, det);
+  inlining Matrix2::_determinant(a, det);
   if (det == 0.0) {
-    Matrix2::_identity(out);
+    inlining Matrix2::_identity(out);
     return;
   }
   double inv = 1.0 / det;
@@ -120,6 +121,11 @@ void Matrix2::_determinant(const Matrix2 &a, double &out) {
 
 void Matrix2::_trace(const Matrix2 &a, double &out) { out = a.m00 + a.m11; }
 
+void Matrix2::_equals(const Matrix2 &a, const Matrix2 &b, bool &out) {
+  out = (a.m00 == b.m00) && (a.m01 == b.m01) && (a.m10 == b.m10) &&
+        (a.m11 == b.m11);
+}
+
 void Matrix2::_toArray(const Matrix2 &a, double *arr) {
   int order =
       a._order == Math::Matrix::DEFAULT ? Math::Matrix::COLUMN_MAJOR : a._order;
@@ -138,149 +144,161 @@ void Matrix2::_toArray(const Matrix2 &a, double *arr) {
 
 Matrix2 Matrix2::sum(const Matrix2 &a, const Matrix2 &b) {
   Matrix2 out;
-  Matrix2::_sum(a, b, out);
+  inlining Matrix2::_sum(a, b, out);
   return out;
 }
 
 Matrix2 Matrix2::sub(const Matrix2 &a, const Matrix2 &b) {
   Matrix2 out;
-  Matrix2::_sub(a, b, out);
+  inlining Matrix2::_sub(a, b, out);
   return out;
 }
 
 Matrix2 Matrix2::mul(const Matrix2 &a, const Matrix2 &b) {
   Matrix2 out;
-  Matrix2::_mul(a, b, out);
+  inlining Matrix2::_mul(a, b, out);
   return out;
 }
 
 Matrix2 Matrix2::mul(const Matrix2 &a, double s) {
   Matrix2 out;
-  Matrix2::_mul(a, s, out);
+  inlining Matrix2::_mul(a, s, out);
   return out;
 }
 
 Vector2 Matrix2::mul(const Matrix2 &a, const Vector2 &v) {
   Vector2 out;
-  Matrix2::_mul(a, v, out);
+  inlining Matrix2::_mul(a, v, out);
   return out;
 }
 
 Matrix2 Matrix2::div(const Matrix2 &a, double s) {
   Matrix2 out;
-  Matrix2::_div(a, s, out);
+  inlining Matrix2::_div(a, s, out);
   return out;
 }
 
 Matrix2 Matrix2::neg(const Matrix2 &a) {
   Matrix2 out;
-  Matrix2::_neg(a, out);
+  inlining Matrix2::_neg(a, out);
   return out;
 }
 
 Matrix2 Matrix2::transpose(const Matrix2 &a) {
   Matrix2 out;
-  Matrix2::_transpose(a, out);
+  inlining Matrix2::_transpose(a, out);
   return out;
 }
 
 Matrix2 Matrix2::inverse(const Matrix2 &a) {
   Matrix2 out;
-  Matrix2::_inverse(a, out);
+  inlining Matrix2::_inverse(a, out);
   return out;
 }
 
 Matrix2 Matrix2::identity() {
   Matrix2 out;
-  Matrix2::_identity(out);
+  inlining Matrix2::_identity(out);
   return out;
 }
 
 Matrix2 Matrix2::zero() {
   Matrix2 out;
-  Matrix2::_zero(out);
+  inlining Matrix2::_zero(out);
   return out;
 }
 
 Matrix2 Matrix2::rotate(double radians) {
   Matrix2 out;
-  Matrix2::_rotate(radians, out);
+  inlining Matrix2::_rotate(radians, out);
   return out;
 }
 
 Matrix2 Matrix2::scale(double sx, double sy) {
   Matrix2 out;
-  Matrix2::_scale(sx, sy, out);
+  inlining Matrix2::_scale(sx, sy, out);
   return out;
 }
 
 Matrix2 Matrix2::scale(double s) {
   Matrix2 out;
-  Matrix2::_scale(s, out);
+  inlining Matrix2::_scale(s, out);
   return out;
 }
 
 double Matrix2::determinant(const Matrix2 &a) {
   double out;
-  Matrix2::_determinant(a, out);
+  inlining Matrix2::_determinant(a, out);
   return out;
 }
 
 double Matrix2::trace(const Matrix2 &a) {
   double out;
-  Matrix2::_trace(a, out);
+  inlining Matrix2::_trace(a, out);
+  return out;
+}
+
+bool Matrix2::equals(const Matrix2 &a, const Matrix2 &b) {
+  bool out = false;
+  inlining Matrix2::_equals(a, b, out);
   return out;
 }
 
 double *Matrix2::toArray(const Matrix2 &a) {
   double *arr = new double[4];
-  Matrix2::_toArray(a, arr);
+  inlining Matrix2::_toArray(a, arr);
   return arr;
 }
 
 Matrix2 Matrix2::operator+(const Matrix2 &o) const {
-  return Matrix2::sum(*this, o);
+  inlining return Matrix2::sum(*this, o);
 }
 Matrix2 Matrix2::operator-(const Matrix2 &o) const {
-  return Matrix2::sub(*this, o);
+  inlining return Matrix2::sub(*this, o);
 }
 Matrix2 Matrix2::operator*(const Matrix2 &o) const {
-  return Matrix2::mul(*this, o);
+  inlining return Matrix2::mul(*this, o);
 }
-Matrix2 Matrix2::operator*(double s) const { return Matrix2::mul(*this, s); }
+Matrix2 Matrix2::operator*(double s) const {
+  inlining return Matrix2::mul(*this, s);
+}
 Vector2 Matrix2::operator*(const Vector2 &v) const {
-  return Matrix2::mul(*this, v);
+  inlining return Matrix2::mul(*this, v);
 }
-Matrix2 Matrix2::operator/(double s) const { return Matrix2::div(*this, s); }
-Matrix2 Matrix2::operator-() const { return Matrix2::neg(*this); }
+Matrix2 Matrix2::operator/(double s) const {
+  inlining return Matrix2::div(*this, s);
+}
+Matrix2 Matrix2::operator-() const { inlining return Matrix2::neg(*this); }
 
 Matrix2 &Matrix2::operator+=(const Matrix2 &o) {
-  Matrix2::_sum(*this, o, *this);
+  inlining Matrix2::_sum(*this, o, *this);
   return *this;
 }
 
 Matrix2 &Matrix2::operator-=(const Matrix2 &o) {
-  Matrix2::_sub(*this, o, *this);
+  inlining Matrix2::_sub(*this, o, *this);
   return *this;
 }
 
 Matrix2 &Matrix2::operator*=(const Matrix2 &o) {
-  Matrix2::_mul(*this, o, *this);
+  inlining Matrix2::_mul(*this, o, *this);
   return *this;
 }
 
 Matrix2 &Matrix2::operator*=(double s) {
-  Matrix2::_mul(*this, s, *this);
+  inlining Matrix2::_mul(*this, s, *this);
   return *this;
 }
 
 Matrix2 &Matrix2::operator/=(double s) {
-  Matrix2::_div(*this, s, *this);
+  inlining Matrix2::_div(*this, s, *this);
   return *this;
 }
 
 bool Matrix2::operator==(const Matrix2 &o) const {
-  return m00 == o.m00 && m01 == o.m01 && m10 == o.m10 && m11 == o.m11;
+  inlining return Matrix2::equals(*this, o);
 }
 
-bool Matrix2::operator!=(const Matrix2 &o) const { return !(*this == o); }
+bool Matrix2::operator!=(const Matrix2 &o) const {
+  inlining return !Matrix2::equals(*this, o);
+}
