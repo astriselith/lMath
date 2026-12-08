@@ -9,19 +9,14 @@
 #include <cstdint>
 #include <vector>
 #include <array>
-#include <optional>
 #include <fstream>
 #include <chrono>
 #include <stdexcept>
-#include <algorithm>
 #include <string>
 
 #include "Math.hpp"
-#include "Vector2.hpp"
 #include "Vector3.hpp"
-#include "Vector4.hpp"
 #include "Matrix4.hpp"
-#include "Quaternion.hpp"
 
 // ============================================================
 // Configuração

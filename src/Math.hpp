@@ -61,6 +61,41 @@ public:
   static constexpr double MAX_FLOAT = FLT_MAX;
   static constexpr double MIN_FLOAT = FLT_MIN;
 
+  class Matrix {
+  public:
+    enum : int { DEFAULT = 0, ROW_MAJOR = 1, COLUMN_MAJOR = 2 };
+  };
+
+  class Vector {
+  public:
+    static constexpr int DEFAULT_V2 = 0;
+    static constexpr int XY = 1;
+    static constexpr int YX = 2;
+
+    static constexpr int DEFAULT_V3 = 3;
+    static constexpr int XYZ = 4;
+    static constexpr int ZYX = 5;
+
+    static constexpr int DEFAULT_V4 = 6;
+    static constexpr int XYZW = 7;
+    static constexpr int WXYZ = 8;
+    static constexpr int ZYXW = 9;
+    static constexpr int WZYX = 10;
+
+    static constexpr int XY_INDEX[2] = {0, 1};
+    static constexpr int YX_INDEX[2] = {1, 0};
+
+    static constexpr int XYZ_INDEX[3] = {0, 1, 2};
+    static constexpr int ZYX_INDEX[3] = {2, 1, 0};
+
+    static constexpr int XYZW_INDEX[4] = {0, 1, 2, 3};
+    static constexpr int WXYZ_INDEX[4] = {3, 0, 1, 2};
+    static constexpr int ZYXW_INDEX[4] = {2, 1, 0, 3};
+    static constexpr int WZYX_INDEX[4] = {3, 2, 1, 0};
+
+    static  const int* format(int type);
+  };
+
   static constexpr std::uint64_t NZ_SEED = UINT64_C(0x9e3779b97f4a7c15);
   static constexpr std::uint64_t XORSHIFT64_STAR = UINT64_C(0x2545F4914F6CDD1D);
 

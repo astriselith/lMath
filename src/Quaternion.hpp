@@ -1,10 +1,13 @@
 #pragma once
+
 #include "Math.hpp"
 #include "Vector3.hpp"
 #include "Matrix3.hpp"
 #include "Matrix4.hpp"
 
 class Quaternion {
+private:
+    int _order = Math::Vector::DEFAULT_V4;
 public:
     double x = 0.0;
     double y = 0.0;

@@ -1,9 +1,10 @@
 #pragma once
-#include "Math.hpp"
 #include "Vector2.hpp"
 #include "Vector3.hpp"
 
 class Matrix3 {
+    private:
+    int _order = Math::Matrix::DEFAULT;
 public:
     double m00 = 1.0, m01 = 0.0, m02 = 0.0;
     double m10 = 0.0, m11 = 1.0, m12 = 0.0;

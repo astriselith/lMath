@@ -3,6 +3,31 @@
 #include <climits>
 #include <cmath>
 
+const int *Math::Vector::format(int type) {
+  switch (type) {
+  case XY:
+    return XY_INDEX;
+  case YX:
+    return YX_INDEX;
+
+  case XYZ:
+    return XYZ_INDEX;
+  case ZYX:
+    return ZYX_INDEX;
+
+  case XYZW:
+    return XYZW_INDEX;
+  case WXYZ:
+    return WXYZ_INDEX;
+  case ZYXW:
+    return ZYXW_INDEX;
+  case WZYX:
+    return WZYX_INDEX;
+  }
+
+  return nullptr;
+}
+
 double Math::sqrt(double x) { return std::sqrt(x); }
 double Math::rsqrt(double x) { return 1.0 / std::sqrt(x); }
 double Math::cbrt(double x) { return std::cbrt(x); }

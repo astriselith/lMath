@@ -2,6 +2,9 @@
 #include "Math.hpp"
 
 class Vector2 final {
+
+    private:
+    int _order = Math::Vector::DEFAULT_V2;
 public:
     double x = 0.0;
     double y = 0.0;

@@ -2,6 +2,8 @@
 #include "Math.hpp"
 
 class Vector3 {
+private:
+    int _order = Math::Vector::DEFAULT_V3;
 public:
     double x = 0.0;
     double y = 0.0;
