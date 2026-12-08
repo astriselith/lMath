@@ -55,20 +55,20 @@ public:
 
   static double *toArray(const Matrix2 &a);
 
-  Matrix2 sum(const Matrix2 &o) const;
-  Matrix2 sub(const Matrix2 &o) const;
-  Matrix2 mul(const Matrix2 &o) const;
-  Matrix2 mul(double s) const;
-  Vector2 mul(const Vector2 &v) const;
-  Matrix2 div(double s) const;
-  Matrix2 neg() const;
-  Matrix2 transpose() const;
-  Matrix2 inverse() const;
+  Matrix2 sum(const Matrix2 &o) const { return Matrix2::sum(*this, o); }
+  Matrix2 sub(const Matrix2 &o) const { return Matrix2::sub(*this, o); }
+  Matrix2 mul(const Matrix2 &o) const { return Matrix2::mul(*this, o); }
+  Matrix2 mul(double s) const { return Matrix2::mul(*this, s); }
+  Vector2 mul(const Vector2 &v) const { return Matrix2::mul(*this, v); }
+  Matrix2 div(double s) const { return Matrix2::div(*this, s); }
+  Matrix2 neg() const { return Matrix2::neg(*this); }
+  Matrix2 transpose() const { return Matrix2::transpose(*this); }
+  Matrix2 inverse() const { return Matrix2::inverse(*this); }
 
-  double determinant() const;
-  double trace() const;
+  double determinant() const { return Matrix2::determinant(*this); }
+  double trace() const { return Matrix2::trace(*this); }
 
-  double *toArray() const;
+  double *toArray() const { return Matrix2::toArray(*this); }
 
   Matrix2 operator+(const Matrix2 &o) const;
   Matrix2 operator-(const Matrix2 &o) const;

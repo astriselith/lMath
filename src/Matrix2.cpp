@@ -238,21 +238,6 @@ double *Matrix2::toArray(const Matrix2 &a) {
   return arr;
 }
 
-Matrix2 Matrix2::sum(const Matrix2 &o) const { return Matrix2::sum(*this, o); }
-Matrix2 Matrix2::sub(const Matrix2 &o) const { return Matrix2::sub(*this, o); }
-Matrix2 Matrix2::mul(const Matrix2 &o) const { return Matrix2::mul(*this, o); }
-Matrix2 Matrix2::mul(double s) const { return Matrix2::mul(*this, s); }
-Vector2 Matrix2::mul(const Vector2 &v) const { return Matrix2::mul(*this, v); }
-Matrix2 Matrix2::div(double s) const { return Matrix2::div(*this, s); }
-Matrix2 Matrix2::neg() const { return Matrix2::neg(*this); }
-Matrix2 Matrix2::transpose() const { return Matrix2::transpose(*this); }
-Matrix2 Matrix2::inverse() const { return Matrix2::inverse(*this); }
-
-double Matrix2::determinant() const { return Matrix2::determinant(*this); }
-double Matrix2::trace() const { return Matrix2::trace(*this); }
-
-double *Matrix2::toArray() const { return Matrix2::toArray(*this); }
-
 Matrix2 Matrix2::operator+(const Matrix2 &o) const {
   return Matrix2::sum(*this, o);
 }

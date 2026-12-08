@@ -274,42 +274,6 @@ Vector3 Vector3::unitX() { return Vector3{1.0, 0.0, 0.0}; }
 Vector3 Vector3::unitY() { return Vector3{0.0, 1.0, 0.0}; }
 Vector3 Vector3::unitZ() { return Vector3{0.0, 0.0, 1.0}; }
 
-Vector3 Vector3::sum(const Vector3 &o) const { return Vector3::sum(*this, o); }
-Vector3 Vector3::sub(const Vector3 &o) const { return Vector3::sub(*this, o); }
-Vector3 Vector3::mul(double s) const { return Vector3::mul(*this, s); }
-Vector3 Vector3::div(double s) const { return Vector3::div(*this, s); }
-Vector3 Vector3::neg() const { return Vector3::neg(*this); }
-Vector3 Vector3::min(const Vector3 &o) const { return Vector3::min(*this, o); }
-Vector3 Vector3::max(const Vector3 &o) const { return Vector3::max(*this, o); }
-Vector3 Vector3::clamp(const Vector3 &lo, const Vector3 &hi) const {
-  return Vector3::clamp(*this, lo, hi);
-}
-Vector3 Vector3::lerp(const Vector3 &o, double t) const {
-  return Vector3::lerp(*this, o, t);
-}
-Vector3 Vector3::normalize() const { return Vector3::normalize(*this); }
-Vector3 Vector3::cross(const Vector3 &o) const {
-  return Vector3::cross(*this, o);
-}
-Vector3 Vector3::reflect(const Vector3 &normal) const {
-  return Vector3::reflect(*this, normal);
-}
-Vector3 Vector3::refract(const Vector3 &normal, double eta) const {
-  return Vector3::refract(*this, normal, eta);
-}
-
-double Vector3::dot(const Vector3 &o) const { return Vector3::dot(*this, o); }
-double Vector3::lengthSquared() const { return Vector3::lengthSquared(*this); }
-double Vector3::length() const { return Vector3::length(*this); }
-double Vector3::distance(const Vector3 &o) const {
-  return Vector3::distance(*this, o);
-}
-double Vector3::distanceSquared(const Vector3 &o) const {
-  return Vector3::distanceSquared(*this, o);
-}
-
-double *Vector3::toArray() const { return Vector3::toArray(*this); }
-
 Vector3 Vector3::operator+(const Vector3 &o) const {
   return Vector3::sum(*this, o);
 }

@@ -272,8 +272,8 @@ void Quaternion::_angle(const Quaternion &q, double &out) {
   out = 2.0 * Math::acos(Math::clamp(q.w, -1.0, 1.0));
 }
 
-void Quaternion::_angleBetween(const Quaternion &a, const Quaternion &b,
-                               double &out) {
+void Quaternion::_angleTo(const Quaternion &a, const Quaternion &b,
+                          double &out) {
   double d;
   Quaternion::_dot(a, b, d);
   out = 2.0 * Math::acos(Math::clamp(Math::abs(d), -1.0, 1.0));
@@ -438,9 +438,9 @@ double Quaternion::angle(const Quaternion &q) {
   return out;
 }
 
-double Quaternion::angleBetween(const Quaternion &a, const Quaternion &b) {
+double Quaternion::angleTo(const Quaternion &a, const Quaternion &b) {
   double out;
-  Quaternion::_angleBetween(a, b, out);
+  Quaternion::_angleTo(a, b, out);
   return out;
 }
 
@@ -449,51 +449,6 @@ double *Quaternion::toArray(const Quaternion &q) {
   Quaternion::_toArray(q, out);
   return out;
 }
-
-Quaternion Quaternion::sum(const Quaternion &o) const {
-  return Quaternion::sum(*this, o);
-}
-Quaternion Quaternion::sub(const Quaternion &o) const {
-  return Quaternion::sub(*this, o);
-}
-Quaternion Quaternion::mul(const Quaternion &o) const {
-  return Quaternion::mul(*this, o);
-}
-Quaternion Quaternion::mul(double s) const { return Quaternion::mul(*this, s); }
-Quaternion Quaternion::div(double s) const { return Quaternion::div(*this, s); }
-Quaternion Quaternion::neg() const { return Quaternion::neg(*this); }
-Quaternion Quaternion::conjugate() const {
-  return Quaternion::conjugate(*this);
-}
-Quaternion Quaternion::inverse() const { return Quaternion::inverse(*this); }
-Quaternion Quaternion::normalize() const {
-  return Quaternion::normalize(*this);
-}
-Quaternion Quaternion::lerp(const Quaternion &o, double t) const {
-  return Quaternion::lerp(*this, o, t);
-}
-Quaternion Quaternion::slerp(const Quaternion &o, double t) const {
-  return Quaternion::slerp(*this, o, t);
-}
-Vector3 Quaternion::rotate(const Vector3 &v) const {
-  return Quaternion::rotate(*this, v);
-}
-Matrix3 Quaternion::toMatrix3() const { return Quaternion::toMatrix3(*this); }
-Matrix4 Quaternion::toMatrix4() const { return Quaternion::toMatrix4(*this); }
-
-double Quaternion::dot(const Quaternion &o) const {
-  return Quaternion::dot(*this, o);
-}
-double Quaternion::lengthSquared() const {
-  return Quaternion::lengthSquared(*this);
-}
-double Quaternion::length() const { return Quaternion::length(*this); }
-double Quaternion::angle() const { return Quaternion::angle(*this); }
-double Quaternion::angleTo(const Quaternion &o) const {
-  return Quaternion::angleBetween(*this, o);
-}
-
-double *Quaternion::toArray() const { return Quaternion::toArray(*this); }
 
 Quaternion Quaternion::operator+(const Quaternion &o) const {
   return Quaternion::sum(*this, o);

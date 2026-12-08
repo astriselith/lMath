@@ -450,28 +450,6 @@ double *Matrix3::toArray(const Matrix3 &a) {
   return arr;
 }
 
-Matrix3 Matrix3::sum(const Matrix3 &o) const { return Matrix3::sum(*this, o); }
-Matrix3 Matrix3::sub(const Matrix3 &o) const { return Matrix3::sub(*this, o); }
-Matrix3 Matrix3::mul(const Matrix3 &o) const { return Matrix3::mul(*this, o); }
-Matrix3 Matrix3::mul(double s) const { return Matrix3::mul(*this, s); }
-Vector3 Matrix3::mul(const Vector3 &v) const { return Matrix3::mul(*this, v); }
-Vector2 Matrix3::mul(const Vector2 &v) const { return Matrix3::mul(*this, v); }
-Matrix3 Matrix3::div(double s) const { return Matrix3::div(*this, s); }
-Matrix3 Matrix3::neg() const { return Matrix3::neg(*this); }
-Matrix3 Matrix3::transpose() const { return Matrix3::transpose(*this); }
-Matrix3 Matrix3::inverse() const { return Matrix3::inverse(*this); }
-
-Vector3 Matrix3::transformDirection(const Vector3 &v) const {
-  return Matrix3::transformDirection(*this, v);
-}
-Vector3 Matrix3::transformNormal(const Vector3 &v) const {
-  return Matrix3::transformNormal(*this, v);
-}
-
-double Matrix3::determinant() const { return Matrix3::determinant(*this); }
-double Matrix3::trace() const { return Matrix3::trace(*this); }
-double *Matrix3::toArray() const { return Matrix3::toArray(*this); }
-
 Matrix3 Matrix3::operator+(const Matrix3 &o) const {
   return Matrix3::sum(*this, o);
 }

@@ -593,24 +593,6 @@ double *Matrix4::toArray(const Matrix4 &a) {
   return arr;
 }
 
-Matrix4 Matrix4::sum(const Matrix4 &o) const { return Matrix4::sum(*this, o); }
-Matrix4 Matrix4::sub(const Matrix4 &o) const { return Matrix4::sub(*this, o); }
-Matrix4 Matrix4::mul(const Matrix4 &o) const { return Matrix4::mul(*this, o); }
-Matrix4 Matrix4::mul(double s) const { return Matrix4::mul(*this, s); }
-Vector4 Matrix4::mul(const Vector4 &v) const { return Matrix4::mul(*this, v); }
-Matrix4 Matrix4::div(double s) const { return Matrix4::div(*this, s); }
-Matrix4 Matrix4::neg() const { return Matrix4::neg(*this); }
-Matrix4 Matrix4::transpose() const { return Matrix4::transpose(*this); }
-Matrix4 Matrix4::inverse() const { return Matrix4::inverse(*this); }
-
-Vector3 Matrix4::transformPoint(const Vector3 &v) const {
-  return Matrix4::transformPoint(*this, v);
-}
-
-double Matrix4::determinant() const { return Matrix4::determinant(*this); }
-double Matrix4::trace() const { return Matrix4::trace(*this); }
-double *Matrix4::toArray() const { return Matrix4::toArray(*this); }
-
 Matrix4 Matrix4::operator+(const Matrix4 &o) const {
   return Matrix4::sum(*this, o);
 }

@@ -294,50 +294,6 @@ Vector2 Vector2::one() { return Vector2{1.0, 1.0}; }
 Vector2 Vector2::unitX() { return Vector2{1.0, 0.0}; }
 Vector2 Vector2::unitY() { return Vector2{0.0, 1.0}; }
 
-Vector2 Vector2::sum(const Vector2 &o) const { return Vector2::sum(*this, o); }
-Vector2 Vector2::sub(const Vector2 &o) const { return Vector2::sub(*this, o); }
-Vector2 Vector2::mul(double s) const { return Vector2::mul(*this, s); }
-Vector2 Vector2::div(double s) const { return Vector2::div(*this, s); }
-Vector2 Vector2::neg() const { return Vector2::neg(*this); }
-Vector2 Vector2::min(const Vector2 &o) const { return Vector2::min(*this, o); }
-Vector2 Vector2::max(const Vector2 &o) const { return Vector2::max(*this, o); }
-Vector2 Vector2::clamp(const Vector2 &lo, const Vector2 &hi) const {
-  return Vector2::clamp(*this, lo, hi);
-}
-Vector2 Vector2::lerp(const Vector2 &o, double t) const {
-  return Vector2::lerp(*this, o, t);
-}
-Vector2 Vector2::normalize() const { return Vector2::normalize(*this); }
-Vector2 Vector2::perp() const { return Vector2::perp(*this); }
-Vector2 Vector2::rotate(double radians) const {
-  return Vector2::rotate(*this, radians);
-}
-Vector2 Vector2::rotateAround(const Vector2 &center, double radians) const {
-  return Vector2::rotateAround(*this, center, radians);
-}
-Vector2 Vector2::reflect(const Vector2 &normal) const {
-  return Vector2::reflect(*this, normal);
-}
-
-double Vector2::dot(const Vector2 &o) const { return Vector2::dot(*this, o); }
-double Vector2::cross(const Vector2 &o) const {
-  return Vector2::cross(*this, o);
-}
-double Vector2::lengthSquared() const { return Vector2::lengthSquared(*this); }
-double Vector2::length() const { return Vector2::length(*this); }
-double Vector2::distance(const Vector2 &o) const {
-  return Vector2::distance(*this, o);
-}
-double Vector2::distanceSquared(const Vector2 &o) const {
-  return Vector2::distanceSquared(*this, o);
-}
-double Vector2::angle() const { return Vector2::angle(*this); }
-double Vector2::angleTo(const Vector2 &o) const {
-  return Vector2::angleBetween(*this, o);
-}
-
-double *Vector2::toArray() const { return Vector2::toArray(*this); }
-
 Vector2 Vector2::operator+(const Vector2 &o) const {
   return Vector2::sum(*this, o);
 }

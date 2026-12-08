@@ -86,21 +86,23 @@ public:
   static double trace(const Matrix4 &a);
   static double *toArray(const Matrix4 &a);
 
-  Matrix4 sum(const Matrix4 &o) const;
-  Matrix4 sub(const Matrix4 &o) const;
-  Matrix4 mul(const Matrix4 &o) const;
-  Matrix4 mul(double s) const;
-  Vector4 mul(const Vector4 &v) const;
-  Matrix4 div(double s) const;
-  Matrix4 neg() const;
-  Matrix4 transpose() const;
-  Matrix4 inverse() const;
+  Matrix4 sum(const Matrix4 &o) const { return Matrix4::sum(*this, o); }
+  Matrix4 sub(const Matrix4 &o) const { return Matrix4::sub(*this, o); }
+  Matrix4 mul(const Matrix4 &o) const { return Matrix4::mul(*this, o); }
+  Matrix4 mul(double s) const { return Matrix4::mul(*this, s); }
+  Vector4 mul(const Vector4 &v) const { return Matrix4::mul(*this, v); }
+  Matrix4 div(double s) const { return Matrix4::div(*this, s); }
+  Matrix4 neg() const { return Matrix4::neg(*this); }
+  Matrix4 transpose() const { return Matrix4::transpose(*this); }
+  Matrix4 inverse() const { return Matrix4::inverse(*this); }
 
-  Vector3 transformPoint(const Vector3 &v) const;
+  Vector3 transformPoint(const Vector3 &v) const {
+    return Matrix4::transformPoint(*this, v);
+  }
 
-  double determinant() const;
-  double trace() const;
-  double *toArray() const;
+  double determinant() const { return Matrix4::determinant(*this); }
+  double trace() const { return Matrix4::trace(*this); }
+  double *toArray() const { return Matrix4::toArray(*this); }
 
   Matrix4 operator+(const Matrix4 &o) const;
   Matrix4 operator-(const Matrix4 &o) const;

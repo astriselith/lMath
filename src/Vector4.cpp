@@ -237,33 +237,6 @@ Vector4 Vector4::unitY() { return Vector4{0.0, 1.0, 0.0, 0.0}; }
 Vector4 Vector4::unitZ() { return Vector4{0.0, 0.0, 1.0, 0.0}; }
 Vector4 Vector4::unitW() { return Vector4{0.0, 0.0, 0.0, 1.0}; }
 
-Vector4 Vector4::sum(const Vector4 &o) const { return Vector4::sum(*this, o); }
-Vector4 Vector4::sub(const Vector4 &o) const { return Vector4::sub(*this, o); }
-Vector4 Vector4::mul(double s) const { return Vector4::mul(*this, s); }
-Vector4 Vector4::div(double s) const { return Vector4::div(*this, s); }
-Vector4 Vector4::neg() const { return Vector4::neg(*this); }
-Vector4 Vector4::min(const Vector4 &o) const { return Vector4::min(*this, o); }
-Vector4 Vector4::max(const Vector4 &o) const { return Vector4::max(*this, o); }
-Vector4 Vector4::clamp(const Vector4 &lo, const Vector4 &hi) const {
-  return Vector4::clamp(*this, lo, hi);
-}
-Vector4 Vector4::lerp(const Vector4 &o, double t) const {
-  return Vector4::lerp(*this, o, t);
-}
-Vector4 Vector4::normalize() const { return Vector4::normalize(*this); }
-
-double Vector4::dot(const Vector4 &o) const { return Vector4::dot(*this, o); }
-double Vector4::lengthSquared() const { return Vector4::lengthSquared(*this); }
-double Vector4::length() const { return Vector4::length(*this); }
-double Vector4::distance(const Vector4 &o) const {
-  return Vector4::distance(*this, o);
-}
-double Vector4::distanceSquared(const Vector4 &o) const {
-  return Vector4::distanceSquared(*this, o);
-}
-
-double *Vector4::toArray() const { return Vector4::toArray(*this); }
-
 Vector4 Vector4::operator+(const Vector4 &o) const {
   return Vector4::sum(*this, o);
 }

@@ -60,24 +60,32 @@ public:
   static Vector4 unitZ();
   static Vector4 unitW();
 
-  Vector4 sum(const Vector4 &o) const;
-  Vector4 sub(const Vector4 &o) const;
-  Vector4 mul(double s) const;
-  Vector4 div(double s) const;
-  Vector4 neg() const;
-  Vector4 min(const Vector4 &o) const;
-  Vector4 max(const Vector4 &o) const;
-  Vector4 clamp(const Vector4 &lo, const Vector4 &hi) const;
-  Vector4 lerp(const Vector4 &o, double t) const;
-  Vector4 normalize() const;
+  Vector4 sum(const Vector4 &o) const { return Vector4::sum(*this, o); }
+  Vector4 sub(const Vector4 &o) const { return Vector4::sub(*this, o); }
+  Vector4 mul(double s) const { return Vector4::mul(*this, s); }
+  Vector4 div(double s) const { return Vector4::div(*this, s); }
+  Vector4 neg() const { return Vector4::neg(*this); }
+  Vector4 min(const Vector4 &o) const { return Vector4::min(*this, o); }
+  Vector4 max(const Vector4 &o) const { return Vector4::max(*this, o); }
+  Vector4 clamp(const Vector4 &lo, const Vector4 &hi) const {
+    return Vector4::clamp(*this, lo, hi);
+  }
+  Vector4 lerp(const Vector4 &o, double t) const {
+    return Vector4::lerp(*this, o, t);
+  }
+  Vector4 normalize() const { return Vector4::normalize(*this); }
 
-  double dot(const Vector4 &o) const;
-  double lengthSquared() const;
-  double length() const;
-  double distance(const Vector4 &o) const;
-  double distanceSquared(const Vector4 &o) const;
+  double dot(const Vector4 &o) const { return Vector4::dot(*this, o); }
+  double lengthSquared() const { return Vector4::lengthSquared(*this); }
+  double length() const { return Vector4::length(*this); }
+  double distance(const Vector4 &o) const {
+    return Vector4::distance(*this, o);
+  }
+  double distanceSquared(const Vector4 &o) const {
+    return Vector4::distanceSquared(*this, o);
+  }
 
-  double *toArray() const;
+  double *toArray() const { return Vector4::toArray(*this); }
 
   Vector4 operator+(const Vector4 &o) const;
   Vector4 operator-(const Vector4 &o) const;
