@@ -67,16 +67,16 @@ struct UniformBufferObject
 };
 
 // ============================================================
-// Dados do cubo (double → convertidos na fronteira)
+// Dados do cubo em float
 // ============================================================
 
-struct VertexD
+struct VertexDataF
 {
-    Vector3 pos;
-    Vector3 color;
+    Vector3F pos;
+    Vector3F color;
 };
 
-static std::vector<VertexD> cubeVerticesD()
+static std::vector<VertexDataF> cubeVerticesF()
 {
     // Cada face tem 4 vértices com a MESMA cor
     return {
@@ -160,27 +160,19 @@ static std::vector<uint16_t> cubeIndices()
     };
 }
 
-static std::vector<Vertex> convertVertices(const std::vector<VertexD> &src)
+static std::vector<Vertex> packVertices(const std::vector<VertexDataF> &src)
 {
     std::vector<Vertex> out(src.size());
     for (size_t i = 0; i < src.size(); ++i)
     {
-        out[i].pos[0] = static_cast<float>(src[i].pos.x);
-        out[i].pos[1] = static_cast<float>(src[i].pos.y);
-        out[i].pos[2] = static_cast<float>(src[i].pos.z);
-        out[i].color[0] = static_cast<float>(src[i].color.x);
-        out[i].color[1] = static_cast<float>(src[i].color.y);
-        out[i].color[2] = static_cast<float>(src[i].color.z);
+        out[i].pos[0] = src[i].pos.x;
+        out[i].pos[1] = src[i].pos.y;
+        out[i].pos[2] = src[i].pos.z;
+        out[i].color[0] = src[i].color.x;
+        out[i].color[1] = src[i].color.y;
+        out[i].color[2] = src[i].color.z;
     }
     return out;
-}
-
-static void mat4ToFloat(const Matrix4 &m, float out[16])
-{
-    double tmp[16];
-    Matrix4::_toArray(m, tmp);
-    for (int i = 0; i < 16; ++i)
-        out[i] = static_cast<float>(tmp[i]);
 }
 
 // ============================================================
@@ -855,9 +847,8 @@ private:
 
     void createVertexBuffer()
     {
-        auto srcD = cubeVerticesD();
-        auto srcF = convertVertices(srcD);
-        VkDeviceSize size = sizeof(Vertex) * srcF.size();
+        auto vertices = packVertices(cubeVerticesF());
+        VkDeviceSize size = sizeof(Vertex) * vertices.size();
 
         createBuffer(size,
                      VK_BUFFER_USAGE_VERTEX_BUFFER_BIT,
@@ -867,7 +858,7 @@ private:
 
         void *data;
         vkMapMemory(device, vertexBufferMemory, 0, size, 0, &data);
-        memcpy(data, srcF.data(), (size_t)size);
+        memcpy(data, vertices.data(), (size_t)size);
         vkUnmapMemory(device, vertexBufferMemory);
     }
 
@@ -996,30 +987,34 @@ private:
     {
         static auto startTime = std::chrono::high_resolution_clock::now();
         auto now = std::chrono::high_resolution_clock::now();
-        double time = std::chrono::duration<double>(now - startTime).count();
+        float time = std::chrono::duration<float>(now - startTime).count();
 
         // Model: rotação em Z e Y
-        Matrix4 model = Matrix4::mul(
-            Matrix4::rotateZ(time * Math::radians(60.0)),
-            Matrix4::rotateY(time * Math::radians(45.0)));
+        Matrix4F model;
+        inlining model = Matrix4F::mul(
+            Matrix4F::rotateZ(time * static_cast<float>(Math::radians(60.0))),
+            Matrix4F::rotateY(time * static_cast<float>(Math::radians(45.0))));
 
         // View: câmera olhando para origem, com Y para cima
-        Matrix4 view = Matrix4::lookAt(
-            Vector3{2.0, 2.0, 2.0},
-            Vector3{0.0, 0.0, 0.0},
-            Vector3{0.0, 1.0, 0.0});
+        Matrix4F view;
+        inlining view = Matrix4F::lookAt(
+            Vector3F{2.0, 2.0, 2.0},
+            Vector3F{0.0, 0.0, 0.0},
+            Vector3F{0.0, 1.0, 0.0});
 
         // Proj: perspectiva Vulkan nativa
         // Aspect sempre baseado na swapchain real
-        Matrix4 proj = Matrix4::perspective(
-            Math::radians(45.0),
-            swapChainExtent.width / (double)swapChainExtent.height,
-            0.1, 10.0);
+        Matrix4F proj;
+        inlining proj = Matrix4F::perspective(
+            static_cast<float>(Math::radians(45.0)),
+            static_cast<float>(swapChainExtent.width) /
+                static_cast<float>(swapChainExtent.height),
+            0.1f, 10.0f);
 
         UniformBufferObject ubo;
-        mat4ToFloat(model, ubo.model);
-        mat4ToFloat(view, ubo.view);
-        mat4ToFloat(proj, ubo.proj);
+        inlining Matrix4F::_toArray(model, ubo.model);
+        inlining Matrix4F::_toArray(view, ubo.view);
+        inlining Matrix4F::_toArray(proj, ubo.proj);
 
         memcpy(uniformBuffersMapped[currentImage], &ubo, sizeof(ubo));
     }

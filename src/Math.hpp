@@ -103,7 +103,7 @@ public:
     static constexpr int ZYXW_INDEX[4] = {2, 1, 0, 3};
     static constexpr int WZYX_INDEX[4] = {3, 2, 1, 0};
 
-    static const int *format(int type);
+    static const int *order(int type);
   };
 
   static constexpr std::uint64_t NZ_SEED = UINT64_C(0x9e3779b97f4a7c15);

@@ -9,7 +9,7 @@ ROOT     := ../..
 ROOT_LIB := $(ROOT)/build/libmath.a
 ROOT_SRC := $(ROOT)/src
 
-CXX      := g++
+CXX      := clang++
 CXXFLAGS := -std=c++20 -O2 -Wall -Wextra -I$(ROOT_SRC)
 
 SLANGC   := slangc

@@ -1,5 +1,5 @@
-CXX      := g++
-CXXFLAGS := -std=c++20 -O2 -Wall -Wextra -Isrc
+CXX      := clang++
+CXXFLAGS := -std=c++17 -O0 -Wall -Wextra -Isrc
 AR       := ar
 ARFLAGS  := rcs
 

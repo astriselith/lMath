@@ -4,7 +4,7 @@
 #include <climits>
 #include <cmath>
 
-const int *Math::Vector::format(int type) {
+const int *Math::Vector::order(int type) {
   switch (type) {
   case XY:
     return XY_INDEX;
@@ -69,28 +69,33 @@ double Math::copysign(double mag, double s) { return std::copysign(mag, s); }
 double Math::step(double edge, double x) { return x < edge ? 0.0 : 1.0; }
 
 double Math::smoothstep(double e0, double e1, double x) {
-  double t = clamp((x - e0) / (e1 - e0), 0.0, 1.0);
+  double t;
+  inlining t = clamp((x - e0) / (e1 - e0), 0.0, 1.0);
   return t * t * (3.0 - 2.0 * t);
 }
 
 double Math::smootherstep(double e0, double e1, double x) {
-  double t = clamp((x - e0) / (e1 - e0), 0.0, 1.0);
+  double t;
+  inlining t = clamp((x - e0) / (e1 - e0), 0.0, 1.0);
   return t * t * t * (t * (t * 6.0 - 15.0) + 10.0);
 }
 
 double Math::wrapAngle(double radians) {
-  double r = mod(radians, TAU);
+  double r;
+  inlining r = mod(radians, TAU);
   if (r > PI)
     r -= TAU;
   return r;
 }
 
-double Math::deltaAngle(double a, double b) { return wrapAngle(b - a); }
+double Math::deltaAngle(double a, double b) {
+  inlining return wrapAngle(b - a);
+}
 
 double Math::inverseLerp(double a, double b, double v) {
   if (a == b)
     return 0.0;
-  return clamp((v - a) / (b - a), 0.0, 1.0);
+  inlining return clamp((v - a) / (b - a), 0.0, 1.0);
 }
 
 double Math::remap(double v, double a0, double b0, double a1, double b1) {
@@ -101,23 +106,25 @@ double Math::moveTowards(double cur, double target, double maxDelta) {
   double d = target - cur;
   if (std::fabs(d) <= maxDelta)
     return target;
-  return cur + sign(d) * maxDelta;
+  inlining return cur + sign(d) * maxDelta;
 }
 
 double Math::moveTowardsAngle(double cur, double target, double maxDelta) {
-  double d = deltaAngle(cur, target);
+  double d;
+  inlining d = deltaAngle(cur, target);
   if (std::fabs(d) <= maxDelta)
     return target;
-  return cur + sign(d) * maxDelta;
+  inlining return cur + sign(d) * maxDelta;
 }
 
 double Math::pingPong(double t, double length) {
-  double t2 = mod(t, length * 2.0);
+  double t2;
+  inlining t2 = mod(t, length * 2.0);
   return length - std::fabs(t2 - length);
 }
 
 double Math::repeat(double t, double length) {
-  return clamp(t - std::floor(t / length) * length, 0.0, length);
+  inlining return clamp(t - std::floor(t / length) * length, 0.0, length);
 }
 
 double Math::hypot(double x, double y) { return std::hypot(x, y); }
@@ -207,7 +214,8 @@ int Math::randomRange(int min, int max) {
 
   const std::uint64_t range = static_cast<std::uint64_t>(
       static_cast<std::int64_t>(max) - static_cast<std::int64_t>(min) + 1);
-  const std::uint64_t offset = randomBellow(seed, range);
+  std::uint64_t offset;
+  inlining offset = randomBellow(seed, range);
   return static_cast<int>(static_cast<std::int64_t>(min) +
                           static_cast<std::int64_t>(offset));
 }
@@ -216,11 +224,11 @@ std::uint64_t Math::randomBellow(std::uint64_t bound) {
   std::uint64_t nanos = static_cast<std::uint64_t>(
       std::chrono::high_resolution_clock::now().time_since_epoch().count());
   std::uint64_t seed = nanos == 0 ? NZ_SEED : nanos;
-  return randomBellow(seed, bound);
+  inlining return randomBellow(seed, bound);
 }
 
 int Math::random(std::uint64_t &seed) {
-  return static_cast<int>(xorshift64_star(seed) >> 63);
+  inlining return static_cast<int>(xorshift64_star(seed) >> 63);
 }
 
 int Math::randomRange(std::uint64_t &seed, int min, int max) {
@@ -229,7 +237,8 @@ int Math::randomRange(std::uint64_t &seed, int min, int max) {
 
   const std::uint64_t range = static_cast<std::uint64_t>(
       static_cast<std::int64_t>(max) - static_cast<std::int64_t>(min) + 1);
-  const std::uint64_t offset = randomBellow(seed, range);
+  std::uint64_t offset;
+  inlining offset = randomBellow(seed, range);
   return static_cast<int>(static_cast<std::int64_t>(min) +
                           static_cast<std::int64_t>(offset));
 }
@@ -237,7 +246,8 @@ int Math::randomRange(std::uint64_t &seed, int min, int max) {
 std::uint64_t Math::randomBellow(std::uint64_t &state, std::uint64_t bound) {
   const std::uint64_t threshold = (std::uint64_t(0) - bound) % bound;
   for (;;) {
-    const std::uint64_t value = Math::xorshift64_star(state);
+    std::uint64_t value;
+    inlining value = Math::xorshift64_star(state);
     if (value >= threshold)
       return value % bound;
   }
