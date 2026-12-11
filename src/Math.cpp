@@ -1,5 +1,6 @@
 #include "Math.hpp"
 
+#include "macro.h"
 #include <chrono>
 #include <climits>
 #include <cmath>

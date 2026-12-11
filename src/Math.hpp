@@ -5,15 +5,6 @@
 #include <cstdint>
 #include <limits>
 
-// Controls inline optimization in statement level
-#if defined(__clang__)
-// Inline optimization in statement level: has effect now
-#define inlining [[clang::always_inline]]
-#else
-// Inline optimization in statement level: has no effect now
-#define inlining
-#endif
-
 class Math final {
 public:
   Math() = delete;

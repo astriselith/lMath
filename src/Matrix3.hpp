@@ -1,5 +1,6 @@
 #pragma once
 
+#include "macro.h"
 #include <type_traits>
 
 #include "Vector2.hpp"
