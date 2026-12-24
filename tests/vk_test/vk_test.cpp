@@ -991,13 +991,13 @@ private:
 
         // Model: rotação em Z e Y
         Matrix4F model;
-        inlining model = Matrix4F::mul(
-            Matrix4F::rotateZ(time * static_cast<float>(Math::radians(60.0))),
-            Matrix4F::rotateY(time * static_cast<float>(Math::radians(45.0))));
+        model = Matrix4F::_mul(
+            Matrix4F::_rotateZ(time * static_cast<float>(Math::radians(60.0))),
+            Matrix4F::_rotateY(time * static_cast<float>(Math::radians(45.0))));
 
         // View: câmera olhando para origem, com Y para cima
         Matrix4F view;
-        inlining view = Matrix4F::lookAt(
+        view = Matrix4F::_lookAt(
             Vector3F{2.0, 2.0, 2.0},
             Vector3F{0.0, 0.0, 0.0},
             Vector3F{0.0, 1.0, 0.0});
@@ -1005,16 +1005,16 @@ private:
         // Proj: perspectiva Vulkan nativa
         // Aspect sempre baseado na swapchain real
         Matrix4F proj;
-        inlining proj = Matrix4F::perspective(
+        proj = Matrix4F::_perspective(
             static_cast<float>(Math::radians(45.0)),
             static_cast<float>(swapChainExtent.width) /
                 static_cast<float>(swapChainExtent.height),
             0.1f, 10.0f);
 
         UniformBufferObject ubo;
-        inlining Matrix4F::_toArray(model, ubo.model);
-        inlining Matrix4F::_toArray(view, ubo.view);
-        inlining Matrix4F::_toArray(proj, ubo.proj);
+        Matrix4F::__toArray(model, ubo.model);
+        Matrix4F::__toArray(view, ubo.view);
+        Matrix4F::__toArray(proj, ubo.proj);
 
         memcpy(uniformBuffersMapped[currentImage], &ubo, sizeof(ubo));
     }

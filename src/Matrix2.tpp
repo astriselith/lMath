@@ -9,7 +9,7 @@ Matrix2<T>::Matrix2(T m00_, T m01_, T m10_, T m11_)
     : m00(m00_), m01(m01_), m10(m10_), m11(m11_) {}
 
 template <typename T>
-void Matrix2<T>::_sum(const Matrix2<T> &a, const Matrix2<T> &b, Matrix2<T> &out) {
+void Matrix2<T>::__sum(const Matrix2<T> &a, const Matrix2<T> &b, Matrix2<T> &out) {
   out.m00 = a.m00 + b.m00;
   out.m01 = a.m01 + b.m01;
   out.m10 = a.m10 + b.m10;
@@ -17,7 +17,7 @@ void Matrix2<T>::_sum(const Matrix2<T> &a, const Matrix2<T> &b, Matrix2<T> &out)
 }
 
 template <typename T>
-void Matrix2<T>::_sub(const Matrix2<T> &a, const Matrix2<T> &b, Matrix2<T> &out) {
+void Matrix2<T>::__sub(const Matrix2<T> &a, const Matrix2<T> &b, Matrix2<T> &out) {
   out.m00 = a.m00 - b.m00;
   out.m01 = a.m01 - b.m01;
   out.m10 = a.m10 - b.m10;
@@ -25,7 +25,7 @@ void Matrix2<T>::_sub(const Matrix2<T> &a, const Matrix2<T> &b, Matrix2<T> &out)
 }
 
 template <typename T>
-void Matrix2<T>::_mul(const Matrix2<T> &a, const Matrix2<T> &b, Matrix2<T> &out) {
+void Matrix2<T>::__mul(const Matrix2<T> &a, const Matrix2<T> &b, Matrix2<T> &out) {
   T r00 = a.m00 * b.m00 + a.m10 * b.m01;
   T r01 = a.m01 * b.m00 + a.m11 * b.m01;
   T r10 = a.m00 * b.m10 + a.m10 * b.m11;
@@ -37,7 +37,7 @@ void Matrix2<T>::_mul(const Matrix2<T> &a, const Matrix2<T> &b, Matrix2<T> &out)
 }
 
 template <typename T>
-void Matrix2<T>::_mul(const Matrix2<T> &a, T s, Matrix2<T> &out) {
+void Matrix2<T>::__mul(const Matrix2<T> &a, T s, Matrix2<T> &out) {
   out.m00 = a.m00 * s;
   out.m01 = a.m01 * s;
   out.m10 = a.m10 * s;
@@ -45,7 +45,7 @@ void Matrix2<T>::_mul(const Matrix2<T> &a, T s, Matrix2<T> &out) {
 }
 
 template <typename T>
-void Matrix2<T>::_mul(const Matrix2<T> &a, const Vector2<T> &v, Vector2<T> &out) {
+void Matrix2<T>::__mul(const Matrix2<T> &a, const Vector2<T> &v, Vector2<T> &out) {
   T rx = a.m00 * v.x + a.m01 * v.y;
   T ry = a.m10 * v.x + a.m11 * v.y;
   out.x = rx;
@@ -53,7 +53,7 @@ void Matrix2<T>::_mul(const Matrix2<T> &a, const Vector2<T> &v, Vector2<T> &out)
 }
 
 template <typename T>
-void Matrix2<T>::_div(const Matrix2<T> &a, T s, Matrix2<T> &out) {
+void Matrix2<T>::__div(const Matrix2<T> &a, T s, Matrix2<T> &out) {
   out.m00 = a.m00 / s;
   out.m01 = a.m01 / s;
   out.m10 = a.m10 / s;
@@ -61,7 +61,7 @@ void Matrix2<T>::_div(const Matrix2<T> &a, T s, Matrix2<T> &out) {
 }
 
 template <typename T>
-void Matrix2<T>::_neg(const Matrix2<T> &a, Matrix2<T> &out) {
+void Matrix2<T>::__neg(const Matrix2<T> &a, Matrix2<T> &out) {
   out.m00 = -a.m00;
   out.m01 = -a.m01;
   out.m10 = -a.m10;
@@ -69,7 +69,7 @@ void Matrix2<T>::_neg(const Matrix2<T> &a, Matrix2<T> &out) {
 }
 
 template <typename T>
-void Matrix2<T>::_transpose(const Matrix2<T> &a, Matrix2<T> &out) {
+void Matrix2<T>::__transpose(const Matrix2<T> &a, Matrix2<T> &out) {
   out.m00 = a.m00;
   out.m01 = a.m10;
   out.m10 = a.m01;
@@ -77,11 +77,11 @@ void Matrix2<T>::_transpose(const Matrix2<T> &a, Matrix2<T> &out) {
 }
 
 template <typename T>
-void Matrix2<T>::_inverse(const Matrix2<T> &a, Matrix2<T> &out) {
+void Matrix2<T>::__inverse(const Matrix2<T> &a, Matrix2<T> &out) {
   T det;
-  inlining Matrix2<T>::_determinant(a, det);
+  inlining Matrix2<T>::__determinant(a, det);
   if (det == 0.0) {
-    inlining Matrix2<T>::_identity(out);
+    inlining Matrix2<T>::__identity(out);
     return;
   }
   T inv = 1.0 / det;
@@ -92,7 +92,7 @@ void Matrix2<T>::_inverse(const Matrix2<T> &a, Matrix2<T> &out) {
 }
 
 template <typename T>
-void Matrix2<T>::_identity(Matrix2<T> &out) {
+void Matrix2<T>::__identity(Matrix2<T> &out) {
   out.m00 = 1.0;
   out.m01 = 0.0;
   out.m10 = 0.0;
@@ -100,7 +100,7 @@ void Matrix2<T>::_identity(Matrix2<T> &out) {
 }
 
 template <typename T>
-void Matrix2<T>::_zero(Matrix2<T> &out) {
+void Matrix2<T>::__zero(Matrix2<T> &out) {
   out.m00 = 0.0;
   out.m01 = 0.0;
   out.m10 = 0.0;
@@ -108,7 +108,7 @@ void Matrix2<T>::_zero(Matrix2<T> &out) {
 }
 
 template <typename T>
-void Matrix2<T>::_rotate(T radians, Matrix2<T> &out) {
+void Matrix2<T>::__rotate(T radians, Matrix2<T> &out) {
   T c;
   c = Math::cos(radians);
   T s;
@@ -120,7 +120,7 @@ void Matrix2<T>::_rotate(T radians, Matrix2<T> &out) {
 }
 
 template <typename T>
-void Matrix2<T>::_scale(T sx, T sy, Matrix2<T> &out) {
+void Matrix2<T>::__scale(T sx, T sy, Matrix2<T> &out) {
   out.m00 = sx;
   out.m01 = 0.0;
   out.m10 = 0.0;
@@ -128,7 +128,7 @@ void Matrix2<T>::_scale(T sx, T sy, Matrix2<T> &out) {
 }
 
 template <typename T>
-void Matrix2<T>::_scale(T s, Matrix2<T> &out) {
+void Matrix2<T>::__scale(T s, Matrix2<T> &out) {
   out.m00 = s;
   out.m01 = 0.0;
   out.m10 = 0.0;
@@ -136,21 +136,21 @@ void Matrix2<T>::_scale(T s, Matrix2<T> &out) {
 }
 
 template <typename T>
-void Matrix2<T>::_determinant(const Matrix2<T> &a, T &out) {
+void Matrix2<T>::__determinant(const Matrix2<T> &a, T &out) {
   out = a.m00 * a.m11 - a.m01 * a.m10;
 }
 
 template <typename T>
-void Matrix2<T>::_trace(const Matrix2<T> &a, T &out) { out = a.m00 + a.m11; }
+void Matrix2<T>::__trace(const Matrix2<T> &a, T &out) { out = a.m00 + a.m11; }
 
 template <typename T>
-void Matrix2<T>::_equals(const Matrix2<T> &a, const Matrix2<T> &b, bool &out) {
+void Matrix2<T>::__equals(const Matrix2<T> &a, const Matrix2<T> &b, bool &out) {
   out = (a.m00 == b.m00) && (a.m01 == b.m01) && (a.m10 == b.m10) &&
         (a.m11 == b.m11);
 }
 
 template <typename T>
-void Matrix2<T>::_toArray(const Matrix2<T> &a, T *arr) {
+void Matrix2<T>::__toArray(const Matrix2<T> &a, T *arr) {
   int order =
       a._order == Math::Matrix::DEFAULT ? Math::Matrix::COLUMN_MAJOR : a._order;
   if (order == Math::Matrix::ROW_MAJOR) {
@@ -167,194 +167,194 @@ void Matrix2<T>::_toArray(const Matrix2<T> &a, T *arr) {
 }
 
 template <typename T>
-Matrix2<T> Matrix2<T>::sum(const Matrix2<T> &a, const Matrix2<T> &b) {
+Matrix2<T> Matrix2<T>::_sum(const Matrix2<T> &a, const Matrix2<T> &b) {
   Matrix2<T> out;
-  inlining Matrix2<T>::_sum(a, b, out);
+  inlining Matrix2<T>::__sum(a, b, out);
   return out;
 }
 
 template <typename T>
-Matrix2<T> Matrix2<T>::sub(const Matrix2<T> &a, const Matrix2<T> &b) {
+Matrix2<T> Matrix2<T>::_sub(const Matrix2<T> &a, const Matrix2<T> &b) {
   Matrix2<T> out;
-  inlining Matrix2<T>::_sub(a, b, out);
+  inlining Matrix2<T>::__sub(a, b, out);
   return out;
 }
 
 template <typename T>
-Matrix2<T> Matrix2<T>::mul(const Matrix2<T> &a, const Matrix2<T> &b) {
+Matrix2<T> Matrix2<T>::_mul(const Matrix2<T> &a, const Matrix2<T> &b) {
   Matrix2<T> out;
-  inlining Matrix2<T>::_mul(a, b, out);
+  inlining Matrix2<T>::__mul(a, b, out);
   return out;
 }
 
 template <typename T>
-Matrix2<T> Matrix2<T>::mul(const Matrix2<T> &a, T s) {
+Matrix2<T> Matrix2<T>::_mul(const Matrix2<T> &a, T s) {
   Matrix2<T> out;
-  inlining Matrix2<T>::_mul(a, s, out);
+  inlining Matrix2<T>::__mul(a, s, out);
   return out;
 }
 
 template <typename T>
-Vector2<T> Matrix2<T>::mul(const Matrix2<T> &a, const Vector2<T> &v) {
+Vector2<T> Matrix2<T>::_mul(const Matrix2<T> &a, const Vector2<T> &v) {
   Vector2<T> out;
-  inlining Matrix2<T>::_mul(a, v, out);
+  inlining Matrix2<T>::__mul(a, v, out);
   return out;
 }
 
 template <typename T>
-Matrix2<T> Matrix2<T>::div(const Matrix2<T> &a, T s) {
+Matrix2<T> Matrix2<T>::_div(const Matrix2<T> &a, T s) {
   Matrix2<T> out;
-  inlining Matrix2<T>::_div(a, s, out);
+  inlining Matrix2<T>::__div(a, s, out);
   return out;
 }
 
 template <typename T>
-Matrix2<T> Matrix2<T>::neg(const Matrix2<T> &a) {
+Matrix2<T> Matrix2<T>::_neg(const Matrix2<T> &a) {
   Matrix2<T> out;
-  inlining Matrix2<T>::_neg(a, out);
+  inlining Matrix2<T>::__neg(a, out);
   return out;
 }
 
 template <typename T>
-Matrix2<T> Matrix2<T>::transpose(const Matrix2<T> &a) {
+Matrix2<T> Matrix2<T>::_transpose(const Matrix2<T> &a) {
   Matrix2<T> out;
-  inlining Matrix2<T>::_transpose(a, out);
+  inlining Matrix2<T>::__transpose(a, out);
   return out;
 }
 
 template <typename T>
-Matrix2<T> Matrix2<T>::inverse(const Matrix2<T> &a) {
+Matrix2<T> Matrix2<T>::_inverse(const Matrix2<T> &a) {
   Matrix2<T> out;
-  inlining Matrix2<T>::_inverse(a, out);
+  inlining Matrix2<T>::__inverse(a, out);
   return out;
 }
 
 template <typename T>
-Matrix2<T> Matrix2<T>::identity() {
+Matrix2<T> Matrix2<T>::_identity() {
   Matrix2<T> out;
-  inlining Matrix2<T>::_identity(out);
+  inlining Matrix2<T>::__identity(out);
   return out;
 }
 
 template <typename T>
-Matrix2<T> Matrix2<T>::zero() {
+Matrix2<T> Matrix2<T>::_zero() {
   Matrix2<T> out;
-  inlining Matrix2<T>::_zero(out);
+  inlining Matrix2<T>::__zero(out);
   return out;
 }
 
 template <typename T>
-Matrix2<T> Matrix2<T>::rotate(T radians) {
+Matrix2<T> Matrix2<T>::_rotate(T radians) {
   Matrix2<T> out;
-  inlining Matrix2<T>::_rotate(radians, out);
+  inlining Matrix2<T>::__rotate(radians, out);
   return out;
 }
 
 template <typename T>
-Matrix2<T> Matrix2<T>::scale(T sx, T sy) {
+Matrix2<T> Matrix2<T>::_scale(T sx, T sy) {
   Matrix2<T> out;
-  inlining Matrix2<T>::_scale(sx, sy, out);
+  inlining Matrix2<T>::__scale(sx, sy, out);
   return out;
 }
 
 template <typename T>
-Matrix2<T> Matrix2<T>::scale(T s) {
+Matrix2<T> Matrix2<T>::_scale(T s) {
   Matrix2<T> out;
-  inlining Matrix2<T>::_scale(s, out);
+  inlining Matrix2<T>::__scale(s, out);
   return out;
 }
 
 template <typename T>
-T Matrix2<T>::determinant(const Matrix2<T> &a) {
+T Matrix2<T>::_determinant(const Matrix2<T> &a) {
   T out;
-  inlining Matrix2<T>::_determinant(a, out);
+  inlining Matrix2<T>::__determinant(a, out);
   return out;
 }
 
 template <typename T>
-T Matrix2<T>::trace(const Matrix2<T> &a) {
+T Matrix2<T>::_trace(const Matrix2<T> &a) {
   T out;
-  inlining Matrix2<T>::_trace(a, out);
+  inlining Matrix2<T>::__trace(a, out);
   return out;
 }
 
 template <typename T>
-bool Matrix2<T>::equals(const Matrix2<T> &a, const Matrix2<T> &b) {
+bool Matrix2<T>::_equals(const Matrix2<T> &a, const Matrix2<T> &b) {
   bool out = false;
-  inlining Matrix2<T>::_equals(a, b, out);
+  inlining Matrix2<T>::__equals(a, b, out);
   return out;
 }
 
 template <typename T>
-T *Matrix2<T>::toArray(const Matrix2<T> &a) {
+T *Matrix2<T>::_toArray(const Matrix2<T> &a) {
   T *arr = new T[4];
-  inlining Matrix2<T>::_toArray(a, arr);
+  inlining Matrix2<T>::__toArray(a, arr);
   return arr;
 }
 
 template <typename T>
 Matrix2<T> Matrix2<T>::operator+(const Matrix2<T> &o) const {
-  inlining return Matrix2<T>::sum(*this, o);
+  inlining return Matrix2<T>::_sum(*this, o);
 }
 template <typename T>
 Matrix2<T> Matrix2<T>::operator-(const Matrix2<T> &o) const {
-  inlining return Matrix2<T>::sub(*this, o);
+  inlining return Matrix2<T>::_sub(*this, o);
 }
 template <typename T>
 Matrix2<T> Matrix2<T>::operator*(const Matrix2<T> &o) const {
-  inlining return Matrix2<T>::mul(*this, o);
+  inlining return Matrix2<T>::_mul(*this, o);
 }
 template <typename T>
 Matrix2<T> Matrix2<T>::operator*(T s) const {
-  inlining return Matrix2<T>::mul(*this, s);
+  inlining return Matrix2<T>::_mul(*this, s);
 }
 template <typename T>
 Vector2<T> Matrix2<T>::operator*(const Vector2<T> &v) const {
-  inlining return Matrix2<T>::mul(*this, v);
+  inlining return Matrix2<T>::_mul(*this, v);
 }
 template <typename T>
 Matrix2<T> Matrix2<T>::operator/(T s) const {
-  inlining return Matrix2<T>::div(*this, s);
+  inlining return Matrix2<T>::_div(*this, s);
 }
 template <typename T>
-Matrix2<T> Matrix2<T>::operator-() const { inlining return Matrix2<T>::neg(*this); }
+Matrix2<T> Matrix2<T>::operator-() const { inlining return Matrix2<T>::_neg(*this); }
 
 template <typename T>
 Matrix2<T> &Matrix2<T>::operator+=(const Matrix2<T> &o) {
-  inlining Matrix2<T>::_sum(*this, o, *this);
+  inlining Matrix2<T>::__sum(*this, o, *this);
   return *this;
 }
 
 template <typename T>
 Matrix2<T> &Matrix2<T>::operator-=(const Matrix2<T> &o) {
-  inlining Matrix2<T>::_sub(*this, o, *this);
+  inlining Matrix2<T>::__sub(*this, o, *this);
   return *this;
 }
 
 template <typename T>
 Matrix2<T> &Matrix2<T>::operator*=(const Matrix2<T> &o) {
-  inlining Matrix2<T>::_mul(*this, o, *this);
+  inlining Matrix2<T>::__mul(*this, o, *this);
   return *this;
 }
 
 template <typename T>
 Matrix2<T> &Matrix2<T>::operator*=(T s) {
-  inlining Matrix2<T>::_mul(*this, s, *this);
+  inlining Matrix2<T>::__mul(*this, s, *this);
   return *this;
 }
 
 template <typename T>
 Matrix2<T> &Matrix2<T>::operator/=(T s) {
-  inlining Matrix2<T>::_div(*this, s, *this);
+  inlining Matrix2<T>::__div(*this, s, *this);
   return *this;
 }
 
 template <typename T>
 bool Matrix2<T>::operator==(const Matrix2<T> &o) const {
-  inlining return Matrix2<T>::equals(*this, o);
+  inlining return Matrix2<T>::_equals(*this, o);
 }
 
 template <typename T>
 bool Matrix2<T>::operator!=(const Matrix2<T> &o) const {
-  inlining return !Matrix2<T>::equals(*this, o);
+  inlining return !Matrix2<T>::_equals(*this, o);
 }

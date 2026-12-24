@@ -1,7 +1,6 @@
 #pragma once
 
 #include "macro.h"
-#include <type_traits>
 
 #include "Math.hpp"
 #include "Vector3.hpp"
@@ -10,7 +9,7 @@
 template <typename T>
 class Matrix4 {
 private:
-  static_assert(std::is_arithmetic_v<T>, "T must be an arithmetic type");
+  template_require_floating_point(T);
   int _order = Math::Matrix::DEFAULT;
 
 public:
@@ -25,95 +24,95 @@ public:
           T m22_, T m23_, T m30_, T m31_, T m32_,
           T m33_);
 
-  static void _sum(const Matrix4<T> &a, const Matrix4<T> &b, Matrix4<T> &out);
-  static void _sub(const Matrix4<T> &a, const Matrix4<T> &b, Matrix4<T> &out);
-  static void _mul(const Matrix4<T> &a, const Matrix4<T> &b, Matrix4<T> &out);
-  static void _mul(const Matrix4<T> &a, T s, Matrix4<T> &out);
-  static void _mul(const Matrix4<T> &a, const Vector4<T> &v, Vector4<T> &out);
-  static void _div(const Matrix4<T> &a, T s, Matrix4<T> &out);
-  static void _neg(const Matrix4<T> &a, Matrix4<T> &out);
-  static void _transpose(const Matrix4<T> &a, Matrix4<T> &out);
-  static void _inverse(const Matrix4<T> &a, Matrix4<T> &out);
-  static void _identity(Matrix4<T> &out);
-  static void _zero(Matrix4<T> &out);
-  static void _translate(T tx, T ty, T tz, Matrix4<T> &out);
-  static void _translate(const Vector3<T> &t, Matrix4<T> &out);
-  static void _scale(T sx, T sy, T sz, Matrix4<T> &out);
-  static void _scale(T s, Matrix4<T> &out);
-  static void _scale(const Vector3<T> &s, Matrix4<T> &out);
-  static void _rotateX(T radians, Matrix4<T> &out);
-  static void _rotateY(T radians, Matrix4<T> &out);
-  static void _rotateZ(T radians, Matrix4<T> &out);
-  static void _rotate(T radians, const Vector3<T> &axis, Matrix4<T> &out);
-  static void _perspective(T fovY, T aspect, T zNear,
+  static void __sum(const Matrix4<T> &a, const Matrix4<T> &b, Matrix4<T> &out);
+  static void __sub(const Matrix4<T> &a, const Matrix4<T> &b, Matrix4<T> &out);
+  static void __mul(const Matrix4<T> &a, const Matrix4<T> &b, Matrix4<T> &out);
+  static void __mul(const Matrix4<T> &a, T s, Matrix4<T> &out);
+  static void __mul(const Matrix4<T> &a, const Vector4<T> &v, Vector4<T> &out);
+  static void __div(const Matrix4<T> &a, T s, Matrix4<T> &out);
+  static void __neg(const Matrix4<T> &a, Matrix4<T> &out);
+  static void __transpose(const Matrix4<T> &a, Matrix4<T> &out);
+  static void __inverse(const Matrix4<T> &a, Matrix4<T> &out);
+  static void __identity(Matrix4<T> &out);
+  static void __zero(Matrix4<T> &out);
+  static void __translate(T tx, T ty, T tz, Matrix4<T> &out);
+  static void __translate(const Vector3<T> &t, Matrix4<T> &out);
+  static void __scale(T sx, T sy, T sz, Matrix4<T> &out);
+  static void __scale(T s, Matrix4<T> &out);
+  static void __scale(const Vector3<T> &s, Matrix4<T> &out);
+  static void __rotateX(T radians, Matrix4<T> &out);
+  static void __rotateY(T radians, Matrix4<T> &out);
+  static void __rotateZ(T radians, Matrix4<T> &out);
+  static void __rotate(T radians, const Vector3<T> &axis, Matrix4<T> &out);
+  static void __perspective(T fovY, T aspect, T zNear,
                            T zFar, Matrix4<T> &out);
-  static void _orthographic(T left, T right, T bottom,
+  static void __orthographic(T left, T right, T bottom,
                             T top, T zNear, T zFar,
                             Matrix4<T> &out);
-  static void _lookAt(const Vector3<T> &eye, const Vector3<T> &target,
+  static void __lookAt(const Vector3<T> &eye, const Vector3<T> &target,
                       const Vector3<T> &up, Matrix4<T> &out);
 
-  static void _transformPoint(const Matrix4<T> &m, const Vector3<T> &v, Vector3<T> &out);
+  static void __transformPoint(const Matrix4<T> &m, const Vector3<T> &v, Vector3<T> &out);
 
-  static void _determinant(const Matrix4<T> &a, T &out);
-  static void _trace(const Matrix4<T> &a, T &out);
-  static void _equals(const Matrix4<T> &a, const Matrix4<T> &b, bool &out);
-  static void _toArray(const Matrix4<T> &a, T *arr);
+  static void __determinant(const Matrix4<T> &a, T &out);
+  static void __trace(const Matrix4<T> &a, T &out);
+  static void __equals(const Matrix4<T> &a, const Matrix4<T> &b, bool &out);
+  static void __toArray(const Matrix4<T> &a, T *arr);
 
-  static Matrix4<T> sum(const Matrix4<T> &a, const Matrix4<T> &b);
-  static Matrix4<T> sub(const Matrix4<T> &a, const Matrix4<T> &b);
-  static Matrix4<T> mul(const Matrix4<T> &a, const Matrix4<T> &b);
-  static Matrix4<T> mul(const Matrix4<T> &a, T s);
-  static Vector4<T> mul(const Matrix4<T> &a, const Vector4<T> &v);
-  static Matrix4<T> div(const Matrix4<T> &a, T s);
-  static Matrix4<T> neg(const Matrix4<T> &a);
-  static Matrix4<T> transpose(const Matrix4<T> &a);
-  static Matrix4<T> inverse(const Matrix4<T> &a);
-  static Matrix4<T> identity();
-  static Matrix4<T> zero();
-  static Matrix4<T> translate(T tx, T ty, T tz);
-  static Matrix4<T> translate(const Vector3<T> &t);
-  static Matrix4<T> scale(T sx, T sy, T sz);
-  static Matrix4<T> scale(T s);
-  static Matrix4<T> scale(const Vector3<T> &s);
-  static Matrix4<T> rotateX(T radians);
-  static Matrix4<T> rotateY(T radians);
-  static Matrix4<T> rotateZ(T radians);
-  static Matrix4<T> rotate(T radians, const Vector3<T> &axis);
-  static Matrix4<T> perspective(T fovY, T aspect, T zNear,
+  static Matrix4<T> _sum(const Matrix4<T> &a, const Matrix4<T> &b);
+  static Matrix4<T> _sub(const Matrix4<T> &a, const Matrix4<T> &b);
+  static Matrix4<T> _mul(const Matrix4<T> &a, const Matrix4<T> &b);
+  static Matrix4<T> _mul(const Matrix4<T> &a, T s);
+  static Vector4<T> _mul(const Matrix4<T> &a, const Vector4<T> &v);
+  static Matrix4<T> _div(const Matrix4<T> &a, T s);
+  static Matrix4<T> _neg(const Matrix4<T> &a);
+  static Matrix4<T> _transpose(const Matrix4<T> &a);
+  static Matrix4<T> _inverse(const Matrix4<T> &a);
+  static Matrix4<T> _identity();
+  static Matrix4<T> _zero();
+  static Matrix4<T> _translate(T tx, T ty, T tz);
+  static Matrix4<T> _translate(const Vector3<T> &t);
+  static Matrix4<T> _scale(T sx, T sy, T sz);
+  static Matrix4<T> _scale(T s);
+  static Matrix4<T> _scale(const Vector3<T> &s);
+  static Matrix4<T> _rotateX(T radians);
+  static Matrix4<T> _rotateY(T radians);
+  static Matrix4<T> _rotateZ(T radians);
+  static Matrix4<T> _rotate(T radians, const Vector3<T> &axis);
+  static Matrix4<T> _perspective(T fovY, T aspect, T zNear,
                              T zFar);
-  static Matrix4<T> orthographic(T left, T right, T bottom,
+  static Matrix4<T> _orthographic(T left, T right, T bottom,
                               T top, T zNear, T zFar);
-  static Matrix4<T> lookAt(const Vector3<T> &eye, const Vector3<T> &target,
+  static Matrix4<T> _lookAt(const Vector3<T> &eye, const Vector3<T> &target,
                         const Vector3<T> &up);
 
-  static Vector3<T> transformPoint(const Matrix4<T> &m, const Vector3<T> &v);
+  static Vector3<T> _transformPoint(const Matrix4<T> &m, const Vector3<T> &v);
 
-  static T determinant(const Matrix4<T> &a);
-  static T trace(const Matrix4<T> &a);
-  static bool equals(const Matrix4<T> &a, const Matrix4<T> &b);
-  static T *toArray(const Matrix4<T> &a);
+  static T _determinant(const Matrix4<T> &a);
+  static T _trace(const Matrix4<T> &a);
+  static bool _equals(const Matrix4<T> &a, const Matrix4<T> &b);
+  static T *_toArray(const Matrix4<T> &a);
 
-  Matrix4<T> sum(const Matrix4<T> &o) const { inlining return Matrix4<T>::sum(*this, o); }
-  Matrix4<T> sub(const Matrix4<T> &o) const { inlining return Matrix4<T>::sub(*this, o); }
-  Matrix4<T> mul(const Matrix4<T> &o) const { inlining return Matrix4<T>::mul(*this, o); }
-  Matrix4<T> mul(T s) const { inlining return Matrix4<T>::mul(*this, s); }
-  Vector4<T> mul(const Vector4<T> &v) const { inlining return Matrix4<T>::mul(*this, v); }
-  Matrix4<T> div(T s) const { inlining return Matrix4<T>::div(*this, s); }
-  Matrix4<T> neg() const { inlining return Matrix4<T>::neg(*this); }
-  Matrix4<T> transpose() const { inlining return Matrix4<T>::transpose(*this); }
-  Matrix4<T> inverse() const { inlining return Matrix4<T>::inverse(*this); }
+  Matrix4<T> sum(const Matrix4<T> &o) const { inlining return Matrix4<T>::_sum(*this, o); }
+  Matrix4<T> sub(const Matrix4<T> &o) const { inlining return Matrix4<T>::_sub(*this, o); }
+  Matrix4<T> mul(const Matrix4<T> &o) const { inlining return Matrix4<T>::_mul(*this, o); }
+  Matrix4<T> mul(T s) const { inlining return Matrix4<T>::_mul(*this, s); }
+  Vector4<T> mul(const Vector4<T> &v) const { inlining return Matrix4<T>::_mul(*this, v); }
+  Matrix4<T> div(T s) const { inlining return Matrix4<T>::_div(*this, s); }
+  Matrix4<T> neg() const { inlining return Matrix4<T>::_neg(*this); }
+  Matrix4<T> transpose() const { inlining return Matrix4<T>::_transpose(*this); }
+  Matrix4<T> inverse() const { inlining return Matrix4<T>::_inverse(*this); }
 
   Vector3<T> transformPoint(const Vector3<T> &v) const {
-    return Matrix4<T>::transformPoint(*this, v);
+    return Matrix4<T>::_transformPoint(*this, v);
   }
 
-  T determinant() const { inlining return Matrix4<T>::determinant(*this); }
-  T trace() const { inlining return Matrix4<T>::trace(*this); }
+  T determinant() const { inlining return Matrix4<T>::_determinant(*this); }
+  T trace() const { inlining return Matrix4<T>::_trace(*this); }
   void setOrder(int order) { _order = order; }
   int getOrder() const { return _order; }
-  bool equals(const Matrix4<T> &o) const { return Matrix4<T>::equals(*this, o); }
-  T *toArray() const { inlining return Matrix4<T>::toArray(*this); }
+  bool equals(const Matrix4<T> &o) const { return Matrix4<T>::_equals(*this, o); }
+  T *toArray() const { inlining return Matrix4<T>::_toArray(*this); }
 
   Matrix4<T> operator+(const Matrix4<T> &o) const;
   Matrix4<T> operator-(const Matrix4<T> &o) const;

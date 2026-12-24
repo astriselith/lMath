@@ -42,8 +42,12 @@ double Math::log2(double x) { return std::log2(x); }
 double Math::log10(double x) { return std::log10(x); }
 
 double Math::abs(double x) { return std::fabs(x); }
-int Math::abs(int x) { return x < 0 ? -x : x; }
-std::int64_t Math::abs(std::int64_t x) { return x < 0 ? -x : x; }
+int Math::abs(int x) {
+  return x == INT_MIN ? INT_MAX : (x < 0 ? -x : x);
+}
+std::int64_t Math::abs(std::int64_t x) {
+  return x == INT64_MIN ? INT64_MAX : (x < 0 ? -x : x);
+}
 
 double Math::sin(double x) { return std::sin(x); }
 double Math::cos(double x) { return std::cos(x); }
@@ -61,7 +65,12 @@ double Math::ceil(double x) { return std::ceil(x); }
 double Math::round(double x) { return std::round(x); }
 double Math::trunc(double x) { return std::trunc(x); }
 double Math::fract(double x) { return x - std::floor(x); }
-double Math::mod(double x, double y) { return x - y * std::floor(x / y); }
+double Math::mod(double x, double y) {
+  double r = std::fmod(x, y);
+  if (r != 0.0 && ((r < 0.0) != (y < 0.0)))
+    r += y;
+  return r;
+}
 double Math::fmod(double x, double y) { return std::fmod(x, y); }
 double Math::remainder(double x, double y) { return std::remainder(x, y); }
 
@@ -70,12 +79,16 @@ double Math::copysign(double mag, double s) { return std::copysign(mag, s); }
 double Math::step(double edge, double x) { return x < edge ? 0.0 : 1.0; }
 
 double Math::smoothstep(double e0, double e1, double x) {
+  if (e0 == e1)
+    return x < e0 ? 0.0 : 1.0;
   double t;
   inlining t = clamp((x - e0) / (e1 - e0), 0.0, 1.0);
   return t * t * (3.0 - 2.0 * t);
 }
 
 double Math::smootherstep(double e0, double e1, double x) {
+  if (e0 == e1)
+    return x < e0 ? 0.0 : 1.0;
   double t;
   inlining t = clamp((x - e0) / (e1 - e0), 0.0, 1.0);
   return t * t * t * (t * (t * 6.0 - 15.0) + 10.0);
@@ -125,13 +138,15 @@ double Math::pingPong(double t, double length) {
 }
 
 double Math::repeat(double t, double length) {
-  inlining return clamp(t - std::floor(t / length) * length, 0.0, length);
+  if (length <= 0.0)
+    return 0.0;
+  return t - std::floor(t / length) * length;
 }
 
 double Math::hypot(double x, double y) { return std::hypot(x, y); }
 
 double Math::hypot(double x, double y, double z) {
-  return std::sqrt(x * x + y * y + z * z);
+  return std::hypot(std::hypot(x, y), z);
 }
 
 bool Math::isPowerOfTwo(int x) { return x > 0 && (x & (x - 1)) == 0; }
@@ -151,11 +166,13 @@ int Math::nextPowerOfTwo(int x) {
 }
 
 int Math::closestPowerOfTwo(int x) {
-  int lo = 1;
-  while (lo < x)
-    lo <<= 1;
-  int hi = lo;
-  lo >>= 1;
+  if (x <= 1)
+    return 1;
+
+  int hi = 1;
+  while (hi < x && hi <= INT_MAX / 2)
+    hi <<= 1;
+  const int lo = hi >> 1;
   return (x - lo) < (hi - x) ? lo : hi;
 }
 
@@ -229,7 +246,7 @@ std::uint64_t Math::randomBellow(std::uint64_t bound) {
 }
 
 int Math::random(std::uint64_t &seed) {
-  inlining return static_cast<int>(xorshift64_star(seed) >> 63);
+  return static_cast<int>(xorshift64_star(seed) >> 33);
 }
 
 int Math::randomRange(std::uint64_t &seed, int min, int max) {
@@ -245,6 +262,9 @@ int Math::randomRange(std::uint64_t &seed, int min, int max) {
 }
 
 std::uint64_t Math::randomBellow(std::uint64_t &state, std::uint64_t bound) {
+  if (bound == 0)
+    return 0;
+
   const std::uint64_t threshold = (std::uint64_t(0) - bound) % bound;
   for (;;) {
     std::uint64_t value;

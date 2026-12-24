@@ -1,6 +1,7 @@
 #pragma once
 
 #include <cfloat>
+#include <cmath>
 #include <climits>
 #include <cstdint>
 #include <limits>

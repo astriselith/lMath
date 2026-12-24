@@ -6,56 +6,56 @@ template <typename T>
 Vector3<T>::Vector3(T x_, T y_, T z_) : x(x_), y(y_), z(z_) {}
 
 template <typename T>
-void Vector3<T>::_sum(const Vector3<T> &a, const Vector3<T> &b, Vector3<T> &out) {
+void Vector3<T>::__sum(const Vector3<T> &a, const Vector3<T> &b, Vector3<T> &out) {
   out.x = a.x + b.x;
   out.y = a.y + b.y;
   out.z = a.z + b.z;
 }
 
 template <typename T>
-void Vector3<T>::_sub(const Vector3<T> &a, const Vector3<T> &b, Vector3<T> &out) {
+void Vector3<T>::__sub(const Vector3<T> &a, const Vector3<T> &b, Vector3<T> &out) {
   out.x = a.x - b.x;
   out.y = a.y - b.y;
   out.z = a.z - b.z;
 }
 
 template <typename T>
-void Vector3<T>::_mul(const Vector3<T> &a, T s, Vector3<T> &out) {
+void Vector3<T>::__mul(const Vector3<T> &a, T s, Vector3<T> &out) {
   out.x = a.x * s;
   out.y = a.y * s;
   out.z = a.z * s;
 }
 
 template <typename T>
-void Vector3<T>::_div(const Vector3<T> &a, T s, Vector3<T> &out) {
+void Vector3<T>::__div(const Vector3<T> &a, T s, Vector3<T> &out) {
   out.x = a.x / s;
   out.y = a.y / s;
   out.z = a.z / s;
 }
 
 template <typename T>
-void Vector3<T>::_neg(const Vector3<T> &a, Vector3<T> &out) {
+void Vector3<T>::__neg(const Vector3<T> &a, Vector3<T> &out) {
   out.x = -a.x;
   out.y = -a.y;
   out.z = -a.z;
 }
 
 template <typename T>
-void Vector3<T>::_min(const Vector3<T> &a, const Vector3<T> &b, Vector3<T> &out) {
+void Vector3<T>::__min(const Vector3<T> &a, const Vector3<T> &b, Vector3<T> &out) {
   out.x = Math::min(a.x, b.x);
   out.y = Math::min(a.y, b.y);
   out.z = Math::min(a.z, b.z);
 }
 
 template <typename T>
-void Vector3<T>::_max(const Vector3<T> &a, const Vector3<T> &b, Vector3<T> &out) {
+void Vector3<T>::__max(const Vector3<T> &a, const Vector3<T> &b, Vector3<T> &out) {
   out.x = Math::max(a.x, b.x);
   out.y = Math::max(a.y, b.y);
   out.z = Math::max(a.z, b.z);
 }
 
 template <typename T>
-void Vector3<T>::_clamp(const Vector3<T> &v, const Vector3<T> &lo, const Vector3<T> &hi,
+void Vector3<T>::__clamp(const Vector3<T> &v, const Vector3<T> &lo, const Vector3<T> &hi,
                      Vector3<T> &out) {
   out.x = Math::clamp(v.x, lo.x, hi.x);
   out.y = Math::clamp(v.y, lo.y, hi.y);
@@ -63,7 +63,7 @@ void Vector3<T>::_clamp(const Vector3<T> &v, const Vector3<T> &lo, const Vector3
 }
 
 template <typename T>
-void Vector3<T>::_lerp(const Vector3<T> &a, const Vector3<T> &b, T t,
+void Vector3<T>::__lerp(const Vector3<T> &a, const Vector3<T> &b, T t,
                     Vector3<T> &out) {
   out.x = Math::lerp(a.x, b.x, t);
   out.y = Math::lerp(a.y, b.y, t);
@@ -71,9 +71,9 @@ void Vector3<T>::_lerp(const Vector3<T> &a, const Vector3<T> &b, T t,
 }
 
 template <typename T>
-void Vector3<T>::_normalize(const Vector3<T> &v, Vector3<T> &out) {
+void Vector3<T>::__normalize(const Vector3<T> &v, Vector3<T> &out) {
   T l;
-  inlining Vector3<T>::_length(v, l);
+  inlining Vector3<T>::__length(v, l);
   if (l == 0.0) {
     out.x = 0.0;
     out.y = 0.0;
@@ -86,7 +86,7 @@ void Vector3<T>::_normalize(const Vector3<T> &v, Vector3<T> &out) {
 }
 
 template <typename T>
-void Vector3<T>::_cross(const Vector3<T> &a, const Vector3<T> &b, Vector3<T> &out) {
+void Vector3<T>::__cross(const Vector3<T> &a, const Vector3<T> &b, Vector3<T> &out) {
   T rx = a.y * b.z - a.z * b.y;
   T ry = a.z * b.x - a.x * b.z;
   T rz = a.x * b.y - a.y * b.x;
@@ -96,9 +96,9 @@ void Vector3<T>::_cross(const Vector3<T> &a, const Vector3<T> &b, Vector3<T> &ou
 }
 
 template <typename T>
-void Vector3<T>::_reflect(const Vector3<T> &v, const Vector3<T> &normal, Vector3<T> &out) {
+void Vector3<T>::__reflect(const Vector3<T> &v, const Vector3<T> &normal, Vector3<T> &out) {
   T d;
-  inlining Vector3<T>::_dot(v, normal, d);
+  inlining Vector3<T>::__dot(v, normal, d);
   d *= 2.0;
   out.x = v.x - normal.x * d;
   out.y = v.y - normal.y * d;
@@ -106,10 +106,10 @@ void Vector3<T>::_reflect(const Vector3<T> &v, const Vector3<T> &normal, Vector3
 }
 
 template <typename T>
-void Vector3<T>::_refract(const Vector3<T> &v, const Vector3<T> &normal, T eta,
+void Vector3<T>::__refract(const Vector3<T> &v, const Vector3<T> &normal, T eta,
                        Vector3<T> &out) {
   T nd;
-  inlining Vector3<T>::_dot(normal, v, nd);
+  inlining Vector3<T>::__dot(normal, v, nd);
   T k = 1.0 - eta * eta * (1.0 - nd * nd);
   if (k < 0.0) {
     out.x = 0.0;
@@ -125,32 +125,32 @@ void Vector3<T>::_refract(const Vector3<T> &v, const Vector3<T> &normal, T eta,
 }
 
 template <typename T>
-void Vector3<T>::_dot(const Vector3<T> &a, const Vector3<T> &b, T &out) {
+void Vector3<T>::__dot(const Vector3<T> &a, const Vector3<T> &b, T &out) {
   out = a.x * b.x + a.y * b.y + a.z * b.z;
 }
 
 template <typename T>
-void Vector3<T>::_lengthSquared(const Vector3<T> &v, T &out) {
+void Vector3<T>::__lengthSquared(const Vector3<T> &v, T &out) {
   out = v.x * v.x + v.y * v.y + v.z * v.z;
 }
 
 template <typename T>
-void Vector3<T>::_length(const Vector3<T> &v, T &out) {
-  T l2;
-  inlining Vector3<T>::_lengthSquared(v, l2);
-  out = Math::sqrt(l2);
+void Vector3<T>::__length(const Vector3<T> &v, T &out) {
+  using std::hypot;
+  out = static_cast<T>(hypot(hypot(v.x, v.y), v.z));
 }
 
 template <typename T>
-void Vector3<T>::_distance(const Vector3<T> &a, const Vector3<T> &b, T &out) {
+void Vector3<T>::__distance(const Vector3<T> &a, const Vector3<T> &b, T &out) {
   T dx = a.x - b.x;
   T dy = a.y - b.y;
   T dz = a.z - b.z;
-  out = Math::sqrt(dx * dx + dy * dy + dz * dz);
+  using std::hypot;
+  out = static_cast<T>(hypot(hypot(dx, dy), dz));
 }
 
 template <typename T>
-void Vector3<T>::_distanceSquared(const Vector3<T> &a, const Vector3<T> &b,
+void Vector3<T>::__distanceSquared(const Vector3<T> &a, const Vector3<T> &b,
                                T &out) {
   T dx = a.x - b.x;
   T dy = a.y - b.y;
@@ -159,12 +159,12 @@ void Vector3<T>::_distanceSquared(const Vector3<T> &a, const Vector3<T> &b,
 }
 
 template <typename T>
-void Vector3<T>::_equals(const Vector3<T> &a, const Vector3<T> &b, bool &out) {
+void Vector3<T>::__equals(const Vector3<T> &a, const Vector3<T> &b, bool &out) {
   out = a.x == b.x && a.y == b.y && a.z == b.z;
 }
 
 template <typename T>
-void Vector3<T>::_toArray(const Vector3<T> &v, T *out) {
+void Vector3<T>::__toArray(const Vector3<T> &v, T *out) {
   T values[] = {v.x, v.y, v.z};
 
   if (v._order == Math::Vector::DEFAULT_V3) {
@@ -183,184 +183,184 @@ void Vector3<T>::_toArray(const Vector3<T> &v, T *out) {
 }
 
 template <typename T>
-Vector3<T> Vector3<T>::sum(const Vector3<T> &a, const Vector3<T> &b) {
+Vector3<T> Vector3<T>::_sum(const Vector3<T> &a, const Vector3<T> &b) {
   Vector3<T> out;
-  inlining Vector3<T>::_sum(a, b, out);
+  inlining Vector3<T>::__sum(a, b, out);
   return out;
 }
 
 template <typename T>
-Vector3<T> Vector3<T>::sub(const Vector3<T> &a, const Vector3<T> &b) {
+Vector3<T> Vector3<T>::_sub(const Vector3<T> &a, const Vector3<T> &b) {
   Vector3<T> out;
-  inlining Vector3<T>::_sub(a, b, out);
+  inlining Vector3<T>::__sub(a, b, out);
   return out;
 }
 
 template <typename T>
-Vector3<T> Vector3<T>::mul(const Vector3<T> &a, T s) {
+Vector3<T> Vector3<T>::_mul(const Vector3<T> &a, T s) {
   Vector3<T> out;
-  inlining Vector3<T>::_mul(a, s, out);
+  inlining Vector3<T>::__mul(a, s, out);
   return out;
 }
 
 template <typename T>
-Vector3<T> Vector3<T>::div(const Vector3<T> &a, T s) {
+Vector3<T> Vector3<T>::_div(const Vector3<T> &a, T s) {
   Vector3<T> out;
-  inlining Vector3<T>::_div(a, s, out);
+  inlining Vector3<T>::__div(a, s, out);
   return out;
 }
 
 template <typename T>
-Vector3<T> Vector3<T>::neg(const Vector3<T> &a) {
+Vector3<T> Vector3<T>::_neg(const Vector3<T> &a) {
   Vector3<T> out;
-  inlining Vector3<T>::_neg(a, out);
+  inlining Vector3<T>::__neg(a, out);
   return out;
 }
 
 template <typename T>
-Vector3<T> Vector3<T>::min(const Vector3<T> &a, const Vector3<T> &b) {
+Vector3<T> Vector3<T>::_min(const Vector3<T> &a, const Vector3<T> &b) {
   Vector3<T> out;
-  inlining Vector3<T>::_min(a, b, out);
+  inlining Vector3<T>::__min(a, b, out);
   return out;
 }
 
 template <typename T>
-Vector3<T> Vector3<T>::max(const Vector3<T> &a, const Vector3<T> &b) {
+Vector3<T> Vector3<T>::_max(const Vector3<T> &a, const Vector3<T> &b) {
   Vector3<T> out;
-  inlining Vector3<T>::_max(a, b, out);
+  inlining Vector3<T>::__max(a, b, out);
   return out;
 }
 
 template <typename T>
-Vector3<T> Vector3<T>::clamp(const Vector3<T> &v, const Vector3<T> &lo, const Vector3<T> &hi) {
+Vector3<T> Vector3<T>::_clamp(const Vector3<T> &v, const Vector3<T> &lo, const Vector3<T> &hi) {
   Vector3<T> out;
-  inlining Vector3<T>::_clamp(v, lo, hi, out);
+  inlining Vector3<T>::__clamp(v, lo, hi, out);
   return out;
 }
 
 template <typename T>
-Vector3<T> Vector3<T>::lerp(const Vector3<T> &a, const Vector3<T> &b, T t) {
+Vector3<T> Vector3<T>::_lerp(const Vector3<T> &a, const Vector3<T> &b, T t) {
   Vector3<T> out;
-  inlining Vector3<T>::_lerp(a, b, t, out);
+  inlining Vector3<T>::__lerp(a, b, t, out);
   return out;
 }
 
 template <typename T>
-Vector3<T> Vector3<T>::normalize(const Vector3<T> &v) {
+Vector3<T> Vector3<T>::_normalize(const Vector3<T> &v) {
   Vector3<T> out;
-  inlining Vector3<T>::_normalize(v, out);
+  inlining Vector3<T>::__normalize(v, out);
   return out;
 }
 
 template <typename T>
-Vector3<T> Vector3<T>::cross(const Vector3<T> &a, const Vector3<T> &b) {
+Vector3<T> Vector3<T>::_cross(const Vector3<T> &a, const Vector3<T> &b) {
   Vector3<T> out;
-  inlining Vector3<T>::_cross(a, b, out);
+  inlining Vector3<T>::__cross(a, b, out);
   return out;
 }
 
 template <typename T>
-Vector3<T> Vector3<T>::reflect(const Vector3<T> &v, const Vector3<T> &normal) {
+Vector3<T> Vector3<T>::_reflect(const Vector3<T> &v, const Vector3<T> &normal) {
   Vector3<T> out;
-  inlining Vector3<T>::_reflect(v, normal, out);
+  inlining Vector3<T>::__reflect(v, normal, out);
   return out;
 }
 
 template <typename T>
-Vector3<T> Vector3<T>::refract(const Vector3<T> &v, const Vector3<T> &normal, T eta) {
+Vector3<T> Vector3<T>::_refract(const Vector3<T> &v, const Vector3<T> &normal, T eta) {
   Vector3<T> out;
-  inlining Vector3<T>::_refract(v, normal, eta, out);
+  inlining Vector3<T>::__refract(v, normal, eta, out);
   return out;
 }
 
 template <typename T>
-T Vector3<T>::dot(const Vector3<T> &a, const Vector3<T> &b) {
+T Vector3<T>::_dot(const Vector3<T> &a, const Vector3<T> &b) {
   T out;
-  inlining Vector3<T>::_dot(a, b, out);
+  inlining Vector3<T>::__dot(a, b, out);
   return out;
 }
 
 template <typename T>
-T Vector3<T>::lengthSquared(const Vector3<T> &v) {
+T Vector3<T>::_lengthSquared(const Vector3<T> &v) {
   T out;
-  inlining Vector3<T>::_lengthSquared(v, out);
+  inlining Vector3<T>::__lengthSquared(v, out);
   return out;
 }
 
 template <typename T>
-T Vector3<T>::length(const Vector3<T> &v) {
+T Vector3<T>::_length(const Vector3<T> &v) {
   T out;
-  inlining Vector3<T>::_length(v, out);
+  inlining Vector3<T>::__length(v, out);
   return out;
 }
 
 template <typename T>
-T Vector3<T>::distance(const Vector3<T> &a, const Vector3<T> &b) {
+T Vector3<T>::_distance(const Vector3<T> &a, const Vector3<T> &b) {
   T out;
-  inlining Vector3<T>::_distance(a, b, out);
+  inlining Vector3<T>::__distance(a, b, out);
   return out;
 }
 
 template <typename T>
-T Vector3<T>::distanceSquared(const Vector3<T> &a, const Vector3<T> &b) {
+T Vector3<T>::_distanceSquared(const Vector3<T> &a, const Vector3<T> &b) {
   T out;
-  inlining Vector3<T>::_distanceSquared(a, b, out);
+  inlining Vector3<T>::__distanceSquared(a, b, out);
   return out;
 }
 
 template <typename T>
-bool Vector3<T>::equals(const Vector3<T> &a, const Vector3<T> &b) {
+bool Vector3<T>::_equals(const Vector3<T> &a, const Vector3<T> &b) {
   bool out;
-  inlining Vector3<T>::_equals(a, b, out);
+  inlining Vector3<T>::__equals(a, b, out);
   return out;
 }
 
 template <typename T>
-T *Vector3<T>::toArray(const Vector3<T> &v) {
+T *Vector3<T>::_toArray(const Vector3<T> &v) {
   T *out = new T[3];
-  inlining Vector3<T>::_toArray(v, out);
+  inlining Vector3<T>::__toArray(v, out);
   return out;
 }
 
 template <typename T>
-Vector3<T> Vector3<T>::zero() { return Vector3<T>{0.0, 0.0, 0.0}; }
+Vector3<T> Vector3<T>::_zero() { return Vector3<T>{0.0, 0.0, 0.0}; }
 template <typename T>
-Vector3<T> Vector3<T>::one() { return Vector3<T>{1.0, 1.0, 1.0}; }
+Vector3<T> Vector3<T>::_one() { return Vector3<T>{1.0, 1.0, 1.0}; }
 template <typename T>
-Vector3<T> Vector3<T>::unitX() { return Vector3<T>{1.0, 0.0, 0.0}; }
+Vector3<T> Vector3<T>::_unitX() { return Vector3<T>{1.0, 0.0, 0.0}; }
 template <typename T>
-Vector3<T> Vector3<T>::unitY() { return Vector3<T>{0.0, 1.0, 0.0}; }
+Vector3<T> Vector3<T>::_unitY() { return Vector3<T>{0.0, 1.0, 0.0}; }
 template <typename T>
-Vector3<T> Vector3<T>::unitZ() { return Vector3<T>{0.0, 0.0, 1.0}; }
+Vector3<T> Vector3<T>::_unitZ() { return Vector3<T>{0.0, 0.0, 1.0}; }
 
 template <typename T>
 Vector3<T> Vector3<T>::operator+(const Vector3<T> &o) const {
-  inlining return Vector3<T>::sum(*this, o);
+  inlining return Vector3<T>::_sum(*this, o);
 }
 template <typename T>
 Vector3<T> Vector3<T>::operator-(const Vector3<T> &o) const {
-  inlining return Vector3<T>::sub(*this, o);
+  inlining return Vector3<T>::_sub(*this, o);
 }
 template <typename T>
 Vector3<T> Vector3<T>::operator*(const Vector3<T> &o) const { return {x * o.x, y * o.y, z * o.z}; }
 template <typename T>
 Vector3<T> Vector3<T>::operator/(const Vector3<T> &o) const { return {x / o.x, y / o.y, z / o.z}; }
 template <typename T>
-Vector3<T> Vector3<T>::operator*(T s) const { return Vector3<T>::mul(*this, s); }
+Vector3<T> Vector3<T>::operator*(T s) const { return Vector3<T>::_mul(*this, s); }
 template <typename T>
-Vector3<T> Vector3<T>::operator/(T s) const { return Vector3<T>::div(*this, s); }
+Vector3<T> Vector3<T>::operator/(T s) const { return Vector3<T>::_div(*this, s); }
 template <typename T>
-Vector3<T> Vector3<T>::operator-() const { return Vector3<T>::neg(*this); }
+Vector3<T> Vector3<T>::operator-() const { return Vector3<T>::_neg(*this); }
 
 template <typename T>
 Vector3<T> &Vector3<T>::operator+=(const Vector3<T> &o) {
-  inlining Vector3<T>::_sum(*this, o, *this);
+  inlining Vector3<T>::__sum(*this, o, *this);
   return *this;
 }
 
 template <typename T>
 Vector3<T> &Vector3<T>::operator-=(const Vector3<T> &o) {
-  inlining Vector3<T>::_sub(*this, o, *this);
+  inlining Vector3<T>::__sub(*this, o, *this);
   return *this;
 }
 template <typename T>
@@ -370,22 +370,22 @@ Vector3<T> &Vector3<T>::operator/=(const Vector3<T> &o) { x /= o.x; y /= o.y; z 
 
 template <typename T>
 Vector3<T> &Vector3<T>::operator*=(T s) {
-  inlining Vector3<T>::_mul(*this, s, *this);
+  inlining Vector3<T>::__mul(*this, s, *this);
   return *this;
 }
 
 template <typename T>
 Vector3<T> &Vector3<T>::operator/=(T s) {
-  inlining Vector3<T>::_div(*this, s, *this);
+  inlining Vector3<T>::__div(*this, s, *this);
   return *this;
 }
 
 template <typename T>
 bool Vector3<T>::operator==(const Vector3<T> &o) const {
-  inlining return Vector3<T>::equals(*this, o);
+  inlining return Vector3<T>::_equals(*this, o);
 }
 
 template <typename T>
 bool Vector3<T>::operator!=(const Vector3<T> &o) const {
-  inlining return !Vector3<T>::equals(*this, o);
+  inlining return !Vector3<T>::_equals(*this, o);
 }

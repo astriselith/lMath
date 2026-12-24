@@ -7,7 +7,7 @@ Quaternion<T>::Quaternion(T x_, T y_, T z_, T w_)
     : x(x_), y(y_), z(z_), w(w_) {}
 
 template <typename T>
-void Quaternion<T>::_sum(const Quaternion<T> &a, const Quaternion<T> &b,
+void Quaternion<T>::__sum(const Quaternion<T> &a, const Quaternion<T> &b,
                          Quaternion<T> &out) {
   out.x = a.x + b.x;
   out.y = a.y + b.y;
@@ -16,7 +16,7 @@ void Quaternion<T>::_sum(const Quaternion<T> &a, const Quaternion<T> &b,
 }
 
 template <typename T>
-void Quaternion<T>::_sub(const Quaternion<T> &a, const Quaternion<T> &b,
+void Quaternion<T>::__sub(const Quaternion<T> &a, const Quaternion<T> &b,
                          Quaternion<T> &out) {
   out.x = a.x - b.x;
   out.y = a.y - b.y;
@@ -25,7 +25,7 @@ void Quaternion<T>::_sub(const Quaternion<T> &a, const Quaternion<T> &b,
 }
 
 template <typename T>
-void Quaternion<T>::_mul(const Quaternion<T> &a, const Quaternion<T> &b,
+void Quaternion<T>::__mul(const Quaternion<T> &a, const Quaternion<T> &b,
                          Quaternion<T> &out) {
   T rx = a.w * b.x + a.x * b.w + a.y * b.z - a.z * b.y;
   T ry = a.w * b.y - a.x * b.z + a.y * b.w + a.z * b.x;
@@ -38,7 +38,7 @@ void Quaternion<T>::_mul(const Quaternion<T> &a, const Quaternion<T> &b,
 }
 
 template <typename T>
-void Quaternion<T>::_mul(const Quaternion<T> &a, T s, Quaternion<T> &out) {
+void Quaternion<T>::__mul(const Quaternion<T> &a, T s, Quaternion<T> &out) {
   out.x = a.x * s;
   out.y = a.y * s;
   out.z = a.z * s;
@@ -46,7 +46,7 @@ void Quaternion<T>::_mul(const Quaternion<T> &a, T s, Quaternion<T> &out) {
 }
 
 template <typename T>
-void Quaternion<T>::_div(const Quaternion<T> &a, T s, Quaternion<T> &out) {
+void Quaternion<T>::__div(const Quaternion<T> &a, T s, Quaternion<T> &out) {
   out.x = a.x / s;
   out.y = a.y / s;
   out.z = a.z / s;
@@ -54,7 +54,7 @@ void Quaternion<T>::_div(const Quaternion<T> &a, T s, Quaternion<T> &out) {
 }
 
 template <typename T>
-void Quaternion<T>::_neg(const Quaternion<T> &a, Quaternion<T> &out) {
+void Quaternion<T>::__neg(const Quaternion<T> &a, Quaternion<T> &out) {
   out.x = -a.x;
   out.y = -a.y;
   out.z = -a.z;
@@ -62,7 +62,7 @@ void Quaternion<T>::_neg(const Quaternion<T> &a, Quaternion<T> &out) {
 }
 
 template <typename T>
-void Quaternion<T>::_conjugate(const Quaternion<T> &q, Quaternion<T> &out) {
+void Quaternion<T>::__conjugate(const Quaternion<T> &q, Quaternion<T> &out) {
   out.x = -q.x;
   out.y = -q.y;
   out.z = -q.z;
@@ -70,11 +70,11 @@ void Quaternion<T>::_conjugate(const Quaternion<T> &q, Quaternion<T> &out) {
 }
 
 template <typename T>
-void Quaternion<T>::_inverse(const Quaternion<T> &q, Quaternion<T> &out) {
+void Quaternion<T>::__inverse(const Quaternion<T> &q, Quaternion<T> &out) {
   T l2;
-  inlining Quaternion<T>::_lengthSquared(q, l2);
+  inlining Quaternion<T>::__lengthSquared(q, l2);
   if (l2 == 0.0) {
-    inlining Quaternion<T>::_identity(out);
+    inlining Quaternion<T>::__identity(out);
     return;
   }
   T inv = 1.0 / l2;
@@ -85,11 +85,11 @@ void Quaternion<T>::_inverse(const Quaternion<T> &q, Quaternion<T> &out) {
 }
 
 template <typename T>
-void Quaternion<T>::_normalize(const Quaternion<T> &q, Quaternion<T> &out) {
+void Quaternion<T>::__normalize(const Quaternion<T> &q, Quaternion<T> &out) {
   T l;
-  inlining Quaternion<T>::_length(q, l);
+  inlining Quaternion<T>::__length(q, l);
   if (l == 0.0) {
-    inlining Quaternion<T>::_identity(out);
+    inlining Quaternion<T>::__identity(out);
     return;
   }
   out.x = q.x / l;
@@ -99,32 +99,35 @@ void Quaternion<T>::_normalize(const Quaternion<T> &q, Quaternion<T> &out) {
 }
 
 template <typename T>
-void Quaternion<T>::_lerp(const Quaternion<T> &a, const Quaternion<T> &b, T t,
+void Quaternion<T>::__lerp(const Quaternion<T> &a, const Quaternion<T> &b, T t,
                           Quaternion<T> &out) {
   out.x = Math::lerp(a.x, b.x, t);
   out.y = Math::lerp(a.y, b.y, t);
   out.z = Math::lerp(a.z, b.z, t);
   out.w = Math::lerp(a.w, b.w, t);
-  inlining Quaternion<T>::_normalize(out, out);
+  inlining Quaternion<T>::__normalize(out, out);
 }
 
 template <typename T>
-void Quaternion<T>::_slerp(const Quaternion<T> &a, const Quaternion<T> &b, T t,
+void Quaternion<T>::__slerp(const Quaternion<T> &a, const Quaternion<T> &b, T t,
                            Quaternion<T> &out) {
-  T d;
-  inlining Quaternion<T>::_dot(a, b, d);
+  Quaternion<T> aa;
+  Quaternion<T> bb;
+  inlining Quaternion<T>::__normalize(a, aa);
+  inlining Quaternion<T>::__normalize(b, bb);
 
-  Quaternion<T> bb = b;
+  T d;
+  inlining Quaternion<T>::__dot(aa, bb, d);
   if (d < 0.0) {
-    bb.x = -b.x;
-    bb.y = -b.y;
-    bb.z = -b.z;
-    bb.w = -b.w;
+    bb.x = -bb.x;
+    bb.y = -bb.y;
+    bb.z = -bb.z;
+    bb.w = -bb.w;
     d = -d;
   }
 
   if (d > 0.9995) {
-    inlining Quaternion<T>::_lerp(a, bb, t, out);
+    inlining Quaternion<T>::__lerp(aa, bb, t, out);
     return;
   }
 
@@ -139,24 +142,27 @@ void Quaternion<T>::_slerp(const Quaternion<T> &a, const Quaternion<T> &b, T t,
   s0 = Math::cos(theta) - d * sinTheta / sinTheta0;
   T s1 = sinTheta / sinTheta0;
 
-  out.x = a.x * s0 + bb.x * s1;
-  out.y = a.y * s0 + bb.y * s1;
-  out.z = a.z * s0 + bb.z * s1;
-  out.w = a.w * s0 + bb.w * s1;
+  out.x = aa.x * s0 + bb.x * s1;
+  out.y = aa.y * s0 + bb.y * s1;
+  out.z = aa.z * s0 + bb.z * s1;
+  out.w = aa.w * s0 + bb.w * s1;
 }
 
 template <typename T>
-void Quaternion<T>::_rotate(const Quaternion<T> &q, const Vector3<T> &v,
+void Quaternion<T>::__rotate(const Quaternion<T> &q, const Vector3<T> &v,
                             Vector3<T> &out) {
-  T xx = q.x * q.x;
-  T yy = q.y * q.y;
-  T zz = q.z * q.z;
-  T xy = q.x * q.y;
-  T xz = q.x * q.z;
-  T yz = q.y * q.z;
-  T wx = q.w * q.x;
-  T wy = q.w * q.y;
-  T wz = q.w * q.z;
+  Quaternion<T> unit;
+  inlining Quaternion<T>::__normalize(q, unit);
+
+  T xx = unit.x * unit.x;
+  T yy = unit.y * unit.y;
+  T zz = unit.z * unit.z;
+  T xy = unit.x * unit.y;
+  T xz = unit.x * unit.z;
+  T yz = unit.y * unit.z;
+  T wx = unit.w * unit.x;
+  T wy = unit.w * unit.y;
+  T wz = unit.w * unit.z;
 
   T rx = (1.0 - 2.0 * (yy + zz)) * v.x + 2.0 * (xy - wz) * v.y +
          2.0 * (xz + wy) * v.z;
@@ -170,7 +176,7 @@ void Quaternion<T>::_rotate(const Quaternion<T> &q, const Vector3<T> &v,
   out.z = rz;
 }
 
-template <typename T> void Quaternion<T>::_identity(Quaternion<T> &out) {
+template <typename T> void Quaternion<T>::__identity(Quaternion<T> &out) {
   out.x = 0.0;
   out.y = 0.0;
   out.z = 0.0;
@@ -178,10 +184,10 @@ template <typename T> void Quaternion<T>::_identity(Quaternion<T> &out) {
 }
 
 template <typename T>
-void Quaternion<T>::_fromAxisAngle(const Vector3<T> &axis, T radians,
+void Quaternion<T>::__fromAxisAngle(const Vector3<T> &axis, T radians,
                                    Quaternion<T> &out) {
   Vector3<T> a;
-  inlining a = Vector3<T>::normalize(axis);
+  inlining a = Vector3<T>::_normalize(axis);
   T half = radians * 0.5;
   T s;
   s = Math::sin(half);
@@ -192,7 +198,7 @@ void Quaternion<T>::_fromAxisAngle(const Vector3<T> &axis, T radians,
 }
 
 template <typename T>
-void Quaternion<T>::_fromEuler(T pitch, T yaw, T roll, Quaternion<T> &out) {
+void Quaternion<T>::__fromEuler(T pitch, T yaw, T roll, Quaternion<T> &out) {
   T cp;
   cp = Math::cos(pitch * 0.5);
   T sp;
@@ -213,7 +219,7 @@ void Quaternion<T>::_fromEuler(T pitch, T yaw, T roll, Quaternion<T> &out) {
 }
 
 template <typename T>
-void Quaternion<T>::_fromMatrix3(const Matrix3<T> &m, Quaternion<T> &out) {
+void Quaternion<T>::__fromMatrix3(const Matrix3<T> &m, Quaternion<T> &out) {
   T trace = m.m00 + m.m11 + m.m22;
   if (trace > 0.0) {
     T s;
@@ -247,13 +253,13 @@ void Quaternion<T>::_fromMatrix3(const Matrix3<T> &m, Quaternion<T> &out) {
 }
 
 template <typename T>
-void Quaternion<T>::_fromMatrix4(const Matrix4<T> &m, Quaternion<T> &out) {
+void Quaternion<T>::__fromMatrix4(const Matrix4<T> &m, Quaternion<T> &out) {
   Matrix3<T> m3{m.m00, m.m01, m.m02, m.m10, m.m11, m.m12, m.m20, m.m21, m.m22};
-  inlining Quaternion<T>::_fromMatrix3(m3, out);
+  inlining Quaternion<T>::__fromMatrix3(m3, out);
 }
 
 template <typename T>
-void Quaternion<T>::_toMatrix3(const Quaternion<T> &q, Matrix3<T> &out) {
+void Quaternion<T>::__toMatrix3(const Quaternion<T> &q, Matrix3<T> &out) {
   T xx = q.x * q.x;
   T yy = q.y * q.y;
   T zz = q.z * q.z;
@@ -276,10 +282,10 @@ void Quaternion<T>::_toMatrix3(const Quaternion<T> &q, Matrix3<T> &out) {
 }
 
 template <typename T>
-void Quaternion<T>::_toMatrix4(const Quaternion<T> &q, Matrix4<T> &out) {
+void Quaternion<T>::__toMatrix4(const Quaternion<T> &q, Matrix4<T> &out) {
   Matrix3<T> m3;
-  inlining Quaternion<T>::_toMatrix3(q, m3);
-  inlining Matrix4<T>::_identity(out);
+  inlining Quaternion<T>::__toMatrix3(q, m3);
+  inlining Matrix4<T>::__identity(out);
   out.m00 = m3.m00;
   out.m01 = m3.m01;
   out.m02 = m3.m02;
@@ -292,44 +298,49 @@ void Quaternion<T>::_toMatrix4(const Quaternion<T> &q, Matrix4<T> &out) {
 }
 
 template <typename T>
-void Quaternion<T>::_dot(const Quaternion<T> &a, const Quaternion<T> &b,
+void Quaternion<T>::__dot(const Quaternion<T> &a, const Quaternion<T> &b,
                          T &out) {
   out = a.x * b.x + a.y * b.y + a.z * b.z + a.w * b.w;
 }
 
 template <typename T>
-void Quaternion<T>::_lengthSquared(const Quaternion<T> &q, T &out) {
+void Quaternion<T>::__lengthSquared(const Quaternion<T> &q, T &out) {
   out = q.x * q.x + q.y * q.y + q.z * q.z + q.w * q.w;
 }
 
 template <typename T>
-void Quaternion<T>::_length(const Quaternion<T> &q, T &out) {
-  T l2;
-  inlining Quaternion<T>::_lengthSquared(q, l2);
-  out = Math::sqrt(l2);
+void Quaternion<T>::__length(const Quaternion<T> &q, T &out) {
+  using std::hypot;
+  out = static_cast<T>(hypot(hypot(q.x, q.y), hypot(q.z, q.w)));
 }
 
 template <typename T>
-void Quaternion<T>::_angle(const Quaternion<T> &q, T &out) {
-  out = 2.0 * Math::acos(Math::clamp(q.w, -1.0, 1.0));
+void Quaternion<T>::__angle(const Quaternion<T> &q, T &out) {
+  Quaternion<T> unit;
+  inlining Quaternion<T>::__normalize(q, unit);
+  out = 2.0 * Math::acos(Math::clamp(unit.w, -1.0, 1.0));
 }
 
 template <typename T>
-void Quaternion<T>::_angleTo(const Quaternion<T> &a, const Quaternion<T> &b,
+void Quaternion<T>::__angleTo(const Quaternion<T> &a, const Quaternion<T> &b,
                              T &out) {
+  Quaternion<T> aa;
+  Quaternion<T> bb;
+  inlining Quaternion<T>::__normalize(a, aa);
+  inlining Quaternion<T>::__normalize(b, bb);
   T d;
-  inlining Quaternion<T>::_dot(a, b, d);
+  inlining Quaternion<T>::__dot(aa, bb, d);
   out = 2.0 * Math::acos(Math::clamp(Math::abs(d), -1.0, 1.0));
 }
 
 template <typename T>
-void Quaternion<T>::_equals(const Quaternion<T> &a, const Quaternion<T> &b,
+void Quaternion<T>::__equals(const Quaternion<T> &a, const Quaternion<T> &b,
                             bool &out) {
   out = a.x == b.x && a.y == b.y && a.z == b.z && a.w == b.w;
 }
 
 template <typename T>
-void Quaternion<T>::_toArray(const Quaternion<T> &q, T *out) {
+void Quaternion<T>::__toArray(const Quaternion<T> &q, T *out) {
   T values[] = {q.x, q.y, q.z, q.w};
 
   if (q._order == Math::Vector::DEFAULT_V4) {
@@ -349,227 +360,227 @@ void Quaternion<T>::_toArray(const Quaternion<T> &q, T *out) {
 }
 
 template <typename T>
-Quaternion<T> Quaternion<T>::sum(const Quaternion<T> &a,
+Quaternion<T> Quaternion<T>::_sum(const Quaternion<T> &a,
                                  const Quaternion<T> &b) {
   Quaternion<T> out;
-  inlining Quaternion<T>::_sum(a, b, out);
+  inlining Quaternion<T>::__sum(a, b, out);
   return out;
 }
 
 template <typename T>
-Quaternion<T> Quaternion<T>::sub(const Quaternion<T> &a,
+Quaternion<T> Quaternion<T>::_sub(const Quaternion<T> &a,
                                  const Quaternion<T> &b) {
   Quaternion<T> out;
-  inlining Quaternion<T>::_sub(a, b, out);
+  inlining Quaternion<T>::__sub(a, b, out);
   return out;
 }
 
 template <typename T>
-Quaternion<T> Quaternion<T>::mul(const Quaternion<T> &a,
+Quaternion<T> Quaternion<T>::_mul(const Quaternion<T> &a,
                                  const Quaternion<T> &b) {
   Quaternion<T> out;
-  inlining Quaternion<T>::_mul(a, b, out);
+  inlining Quaternion<T>::__mul(a, b, out);
   return out;
 }
 
 template <typename T>
-Quaternion<T> Quaternion<T>::mul(const Quaternion<T> &a, T s) {
+Quaternion<T> Quaternion<T>::_mul(const Quaternion<T> &a, T s) {
   Quaternion<T> out;
-  inlining Quaternion<T>::_mul(a, s, out);
+  inlining Quaternion<T>::__mul(a, s, out);
   return out;
 }
 
 template <typename T>
-Quaternion<T> Quaternion<T>::div(const Quaternion<T> &a, T s) {
+Quaternion<T> Quaternion<T>::_div(const Quaternion<T> &a, T s) {
   Quaternion<T> out;
-  inlining Quaternion<T>::_div(a, s, out);
+  inlining Quaternion<T>::__div(a, s, out);
   return out;
 }
 
-template <typename T> Quaternion<T> Quaternion<T>::neg(const Quaternion<T> &a) {
+template <typename T> Quaternion<T> Quaternion<T>::_neg(const Quaternion<T> &a) {
   Quaternion<T> out;
-  inlining Quaternion<T>::_neg(a, out);
-  return out;
-}
-
-template <typename T>
-Quaternion<T> Quaternion<T>::conjugate(const Quaternion<T> &q) {
-  Quaternion<T> out;
-  inlining Quaternion<T>::_conjugate(q, out);
+  inlining Quaternion<T>::__neg(a, out);
   return out;
 }
 
 template <typename T>
-Quaternion<T> Quaternion<T>::inverse(const Quaternion<T> &q) {
+Quaternion<T> Quaternion<T>::_conjugate(const Quaternion<T> &q) {
   Quaternion<T> out;
-  inlining Quaternion<T>::_inverse(q, out);
+  inlining Quaternion<T>::__conjugate(q, out);
   return out;
 }
 
 template <typename T>
-Quaternion<T> Quaternion<T>::normalize(const Quaternion<T> &q) {
+Quaternion<T> Quaternion<T>::_inverse(const Quaternion<T> &q) {
   Quaternion<T> out;
-  inlining Quaternion<T>::_normalize(q, out);
+  inlining Quaternion<T>::__inverse(q, out);
   return out;
 }
 
 template <typename T>
-Quaternion<T> Quaternion<T>::lerp(const Quaternion<T> &a,
+Quaternion<T> Quaternion<T>::_normalize(const Quaternion<T> &q) {
+  Quaternion<T> out;
+  inlining Quaternion<T>::__normalize(q, out);
+  return out;
+}
+
+template <typename T>
+Quaternion<T> Quaternion<T>::_lerp(const Quaternion<T> &a,
                                   const Quaternion<T> &b, T t) {
   Quaternion<T> out;
-  inlining Quaternion<T>::_lerp(a, b, t, out);
+  inlining Quaternion<T>::__lerp(a, b, t, out);
   return out;
 }
 
 template <typename T>
-Quaternion<T> Quaternion<T>::slerp(const Quaternion<T> &a,
+Quaternion<T> Quaternion<T>::_slerp(const Quaternion<T> &a,
                                    const Quaternion<T> &b, T t) {
   Quaternion<T> out;
-  inlining Quaternion<T>::_slerp(a, b, t, out);
+  inlining Quaternion<T>::__slerp(a, b, t, out);
   return out;
 }
 
 template <typename T>
-Vector3<T> Quaternion<T>::rotate(const Quaternion<T> &q, const Vector3<T> &v) {
+Vector3<T> Quaternion<T>::_rotate(const Quaternion<T> &q, const Vector3<T> &v) {
   Vector3<T> out;
-  inlining Quaternion<T>::_rotate(q, v, out);
+  inlining Quaternion<T>::__rotate(q, v, out);
   return out;
 }
 
-template <typename T> Quaternion<T> Quaternion<T>::identity() {
+template <typename T> Quaternion<T> Quaternion<T>::_identity() {
   Quaternion<T> out;
-  inlining Quaternion<T>::_identity(out);
+  inlining Quaternion<T>::__identity(out);
   return out;
 }
 
 template <typename T>
-Quaternion<T> Quaternion<T>::fromAxisAngle(const Vector3<T> &axis, T radians) {
+Quaternion<T> Quaternion<T>::_fromAxisAngle(const Vector3<T> &axis, T radians) {
   Quaternion<T> out;
-  inlining Quaternion<T>::_fromAxisAngle(axis, radians, out);
+  inlining Quaternion<T>::__fromAxisAngle(axis, radians, out);
   return out;
 }
 
 template <typename T>
-Quaternion<T> Quaternion<T>::fromEuler(T pitch, T yaw, T roll) {
+Quaternion<T> Quaternion<T>::_fromEuler(T pitch, T yaw, T roll) {
   Quaternion<T> out;
-  inlining Quaternion<T>::_fromEuler(pitch, yaw, roll, out);
+  inlining Quaternion<T>::__fromEuler(pitch, yaw, roll, out);
   return out;
 }
 
 template <typename T>
-Quaternion<T> Quaternion<T>::fromMatrix3(const Matrix3<T> &m) {
+Quaternion<T> Quaternion<T>::_fromMatrix3(const Matrix3<T> &m) {
   Quaternion<T> out;
-  inlining Quaternion<T>::_fromMatrix3(m, out);
+  inlining Quaternion<T>::__fromMatrix3(m, out);
   return out;
 }
 
 template <typename T>
-Quaternion<T> Quaternion<T>::fromMatrix4(const Matrix4<T> &m) {
+Quaternion<T> Quaternion<T>::_fromMatrix4(const Matrix4<T> &m) {
   Quaternion<T> out;
-  inlining Quaternion<T>::_fromMatrix4(m, out);
+  inlining Quaternion<T>::__fromMatrix4(m, out);
   return out;
 }
 
 template <typename T>
-Matrix3<T> Quaternion<T>::toMatrix3(const Quaternion<T> &q) {
+Matrix3<T> Quaternion<T>::_toMatrix3(const Quaternion<T> &q) {
   Matrix3<T> out;
-  inlining Quaternion<T>::_toMatrix3(q, out);
+  inlining Quaternion<T>::__toMatrix3(q, out);
   return out;
 }
 
 template <typename T>
-Matrix4<T> Quaternion<T>::toMatrix4(const Quaternion<T> &q) {
+Matrix4<T> Quaternion<T>::_toMatrix4(const Quaternion<T> &q) {
   Matrix4<T> out;
-  inlining Quaternion<T>::_toMatrix4(q, out);
+  inlining Quaternion<T>::__toMatrix4(q, out);
   return out;
 }
 
 template <typename T>
-T Quaternion<T>::dot(const Quaternion<T> &a, const Quaternion<T> &b) {
+T Quaternion<T>::_dot(const Quaternion<T> &a, const Quaternion<T> &b) {
   T out;
-  inlining Quaternion<T>::_dot(a, b, out);
+  inlining Quaternion<T>::__dot(a, b, out);
   return out;
 }
 
-template <typename T> T Quaternion<T>::lengthSquared(const Quaternion<T> &q) {
+template <typename T> T Quaternion<T>::_lengthSquared(const Quaternion<T> &q) {
   T out;
-  inlining Quaternion<T>::_lengthSquared(q, out);
+  inlining Quaternion<T>::__lengthSquared(q, out);
   return out;
 }
 
-template <typename T> T Quaternion<T>::length(const Quaternion<T> &q) {
+template <typename T> T Quaternion<T>::_length(const Quaternion<T> &q) {
   T out;
-  inlining Quaternion<T>::_length(q, out);
+  inlining Quaternion<T>::__length(q, out);
   return out;
 }
 
-template <typename T> T Quaternion<T>::angle(const Quaternion<T> &q) {
+template <typename T> T Quaternion<T>::_angle(const Quaternion<T> &q) {
   T out;
-  inlining Quaternion<T>::_angle(q, out);
-  return out;
-}
-
-template <typename T>
-T Quaternion<T>::angleTo(const Quaternion<T> &a, const Quaternion<T> &b) {
-  T out;
-  inlining Quaternion<T>::_angleTo(a, b, out);
+  inlining Quaternion<T>::__angle(q, out);
   return out;
 }
 
 template <typename T>
-bool Quaternion<T>::equals(const Quaternion<T> &a, const Quaternion<T> &b) {
+T Quaternion<T>::_angleTo(const Quaternion<T> &a, const Quaternion<T> &b) {
+  T out;
+  inlining Quaternion<T>::__angleTo(a, b, out);
+  return out;
+}
+
+template <typename T>
+bool Quaternion<T>::_equals(const Quaternion<T> &a, const Quaternion<T> &b) {
   bool out;
-  inlining Quaternion<T>::_equals(a, b, out);
+  inlining Quaternion<T>::__equals(a, b, out);
   return out;
 }
 
-template <typename T> T *Quaternion<T>::toArray(const Quaternion<T> &q) {
+template <typename T> T *Quaternion<T>::_toArray(const Quaternion<T> &q) {
   T *out = new T[4];
-  inlining Quaternion<T>::_toArray(q, out);
+  inlining Quaternion<T>::__toArray(q, out);
   return out;
 }
 
 template <typename T>
 Quaternion<T> Quaternion<T>::operator+(const Quaternion<T> &o) const {
-  inlining return Quaternion<T>::sum(*this, o);
+  inlining return Quaternion<T>::_sum(*this, o);
 }
 template <typename T>
 Quaternion<T> Quaternion<T>::operator-(const Quaternion<T> &o) const {
-  inlining return Quaternion<T>::sub(*this, o);
+  inlining return Quaternion<T>::_sub(*this, o);
 }
 template <typename T>
 Quaternion<T> Quaternion<T>::operator*(const Quaternion<T> &o) const {
-  inlining return Quaternion<T>::mul(*this, o);
+  inlining return Quaternion<T>::_mul(*this, o);
 }
 template <typename T>
 Quaternion<T> Quaternion<T>::operator/(const Quaternion<T> &o) const {
-  return Quaternion<T>::mul(*this, Quaternion<T>::inverse(o));
+  return Quaternion<T>::_mul(*this, Quaternion<T>::_inverse(o));
 }
 template <typename T> Quaternion<T> Quaternion<T>::operator*(T s) const {
-  inlining return Quaternion<T>::mul(*this, s);
+  inlining return Quaternion<T>::_mul(*this, s);
 }
 template <typename T> Quaternion<T> Quaternion<T>::operator/(T s) const {
-  inlining return Quaternion<T>::div(*this, s);
+  inlining return Quaternion<T>::_div(*this, s);
 }
 template <typename T> Quaternion<T> Quaternion<T>::operator-() const {
-  inlining return Quaternion<T>::neg(*this);
+  inlining return Quaternion<T>::_neg(*this);
 }
 
 template <typename T>
 Quaternion<T> &Quaternion<T>::operator+=(const Quaternion<T> &o) {
-  inlining Quaternion<T>::_sum(*this, o, *this);
+  inlining Quaternion<T>::__sum(*this, o, *this);
   return *this;
 }
 
 template <typename T>
 Quaternion<T> &Quaternion<T>::operator-=(const Quaternion<T> &o) {
-  inlining Quaternion<T>::_sub(*this, o, *this);
+  inlining Quaternion<T>::__sub(*this, o, *this);
   return *this;
 }
 
 template <typename T>
 Quaternion<T> &Quaternion<T>::operator*=(const Quaternion<T> &o) {
-  inlining Quaternion<T>::_mul(*this, o, *this);
+  inlining Quaternion<T>::__mul(*this, o, *this);
   return *this;
 }
 template <typename T>
@@ -579,21 +590,21 @@ Quaternion<T> &Quaternion<T>::operator/=(const Quaternion<T> &o) {
 }
 
 template <typename T> Quaternion<T> &Quaternion<T>::operator*=(T s) {
-  inlining Quaternion<T>::_mul(*this, s, *this);
+  inlining Quaternion<T>::__mul(*this, s, *this);
   return *this;
 }
 
 template <typename T> Quaternion<T> &Quaternion<T>::operator/=(T s) {
-  inlining Quaternion<T>::_div(*this, s, *this);
+  inlining Quaternion<T>::__div(*this, s, *this);
   return *this;
 }
 
 template <typename T>
 bool Quaternion<T>::operator==(const Quaternion<T> &o) const {
-  inlining return Quaternion<T>::equals(*this, o);
+  inlining return Quaternion<T>::_equals(*this, o);
 }
 
 template <typename T>
 bool Quaternion<T>::operator!=(const Quaternion<T> &o) const {
-  inlining return !Quaternion<T>::equals(*this, o);
+  inlining return !Quaternion<T>::_equals(*this, o);
 }

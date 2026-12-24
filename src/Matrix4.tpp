@@ -12,7 +12,7 @@ Matrix4<T>::Matrix4(T m00_, T m01_, T m02_, T m03_,
       m30(m30_), m31(m31_), m32(m32_), m33(m33_) {}
 
 template <typename T>
-void Matrix4<T>::_sum(const Matrix4<T> &a, const Matrix4<T> &b, Matrix4<T> &out) {
+void Matrix4<T>::__sum(const Matrix4<T> &a, const Matrix4<T> &b, Matrix4<T> &out) {
   out.m00 = a.m00 + b.m00;
   out.m01 = a.m01 + b.m01;
   out.m02 = a.m02 + b.m02;
@@ -32,7 +32,7 @@ void Matrix4<T>::_sum(const Matrix4<T> &a, const Matrix4<T> &b, Matrix4<T> &out)
 }
 
 template <typename T>
-void Matrix4<T>::_sub(const Matrix4<T> &a, const Matrix4<T> &b, Matrix4<T> &out) {
+void Matrix4<T>::__sub(const Matrix4<T> &a, const Matrix4<T> &b, Matrix4<T> &out) {
   out.m00 = a.m00 - b.m00;
   out.m01 = a.m01 - b.m01;
   out.m02 = a.m02 - b.m02;
@@ -52,7 +52,7 @@ void Matrix4<T>::_sub(const Matrix4<T> &a, const Matrix4<T> &b, Matrix4<T> &out)
 }
 
 template <typename T>
-void Matrix4<T>::_mul(const Matrix4<T> &a, const Matrix4<T> &b, Matrix4<T> &out) {
+void Matrix4<T>::__mul(const Matrix4<T> &a, const Matrix4<T> &b, Matrix4<T> &out) {
   T r00 = a.m00 * b.m00 + a.m01 * b.m10 + a.m02 * b.m20 + a.m03 * b.m30;
   T r01 = a.m00 * b.m01 + a.m01 * b.m11 + a.m02 * b.m21 + a.m03 * b.m31;
   T r02 = a.m00 * b.m02 + a.m01 * b.m12 + a.m02 * b.m22 + a.m03 * b.m32;
@@ -88,7 +88,7 @@ void Matrix4<T>::_mul(const Matrix4<T> &a, const Matrix4<T> &b, Matrix4<T> &out)
 }
 
 template <typename T>
-void Matrix4<T>::_mul(const Matrix4<T> &a, T s, Matrix4<T> &out) {
+void Matrix4<T>::__mul(const Matrix4<T> &a, T s, Matrix4<T> &out) {
   out.m00 = a.m00 * s;
   out.m01 = a.m01 * s;
   out.m02 = a.m02 * s;
@@ -108,7 +108,7 @@ void Matrix4<T>::_mul(const Matrix4<T> &a, T s, Matrix4<T> &out) {
 }
 
 template <typename T>
-void Matrix4<T>::_mul(const Matrix4<T> &a, const Vector4<T> &v, Vector4<T> &out) {
+void Matrix4<T>::__mul(const Matrix4<T> &a, const Vector4<T> &v, Vector4<T> &out) {
   T rx = a.m00 * v.x + a.m01 * v.y + a.m02 * v.z + a.m03 * v.w;
   T ry = a.m10 * v.x + a.m11 * v.y + a.m12 * v.z + a.m13 * v.w;
   T rz = a.m20 * v.x + a.m21 * v.y + a.m22 * v.z + a.m23 * v.w;
@@ -120,7 +120,7 @@ void Matrix4<T>::_mul(const Matrix4<T> &a, const Vector4<T> &v, Vector4<T> &out)
 }
 
 template <typename T>
-void Matrix4<T>::_div(const Matrix4<T> &a, T s, Matrix4<T> &out) {
+void Matrix4<T>::__div(const Matrix4<T> &a, T s, Matrix4<T> &out) {
   out.m00 = a.m00 / s;
   out.m01 = a.m01 / s;
   out.m02 = a.m02 / s;
@@ -140,7 +140,7 @@ void Matrix4<T>::_div(const Matrix4<T> &a, T s, Matrix4<T> &out) {
 }
 
 template <typename T>
-void Matrix4<T>::_neg(const Matrix4<T> &a, Matrix4<T> &out) {
+void Matrix4<T>::__neg(const Matrix4<T> &a, Matrix4<T> &out) {
   out.m00 = -a.m00;
   out.m01 = -a.m01;
   out.m02 = -a.m02;
@@ -160,7 +160,7 @@ void Matrix4<T>::_neg(const Matrix4<T> &a, Matrix4<T> &out) {
 }
 
 template <typename T>
-void Matrix4<T>::_transpose(const Matrix4<T> &a, Matrix4<T> &out) {
+void Matrix4<T>::__transpose(const Matrix4<T> &a, Matrix4<T> &out) {
   out.m00 = a.m00;
   out.m01 = a.m10;
   out.m02 = a.m20;
@@ -180,7 +180,7 @@ void Matrix4<T>::_transpose(const Matrix4<T> &a, Matrix4<T> &out) {
 }
 
 template <typename T>
-void Matrix4<T>::_inverse(const Matrix4<T> &a, Matrix4<T> &out) {
+void Matrix4<T>::__inverse(const Matrix4<T> &a, Matrix4<T> &out) {
   T s0 = a.m00 * a.m11 - a.m10 * a.m01;
   T s1 = a.m00 * a.m12 - a.m10 * a.m02;
   T s2 = a.m00 * a.m13 - a.m10 * a.m03;
@@ -197,7 +197,7 @@ void Matrix4<T>::_inverse(const Matrix4<T> &a, Matrix4<T> &out) {
 
   T det = s0 * c5 - s1 * c4 + s2 * c3 + s3 * c2 - s4 * c1 + s5 * c0;
   if (det == 0.0) {
-    inlining Matrix4<T>::_identity(out);
+    inlining Matrix4<T>::__identity(out);
     return;
   }
   T inv = 1.0 / det;
@@ -221,7 +221,7 @@ void Matrix4<T>::_inverse(const Matrix4<T> &a, Matrix4<T> &out) {
 }
 
 template <typename T>
-void Matrix4<T>::_identity(Matrix4<T> &out) {
+void Matrix4<T>::__identity(Matrix4<T> &out) {
   out.m00 = 1.0;
   out.m01 = 0.0;
   out.m02 = 0.0;
@@ -241,7 +241,7 @@ void Matrix4<T>::_identity(Matrix4<T> &out) {
 }
 
 template <typename T>
-void Matrix4<T>::_zero(Matrix4<T> &out) {
+void Matrix4<T>::__zero(Matrix4<T> &out) {
   out.m00 = 0.0;
   out.m01 = 0.0;
   out.m02 = 0.0;
@@ -261,41 +261,41 @@ void Matrix4<T>::_zero(Matrix4<T> &out) {
 }
 
 template <typename T>
-void Matrix4<T>::_translate(T tx, T ty, T tz, Matrix4<T> &out) {
-  inlining Matrix4<T>::_identity(out);
+void Matrix4<T>::__translate(T tx, T ty, T tz, Matrix4<T> &out) {
+  inlining Matrix4<T>::__identity(out);
   out.m03 = tx;
   out.m13 = ty;
   out.m23 = tz;
 }
 
 template <typename T>
-void Matrix4<T>::_translate(const Vector3<T> &t, Matrix4<T> &out) {
-  inlining Matrix4<T>::_translate(t.x, t.y, t.z, out);
+void Matrix4<T>::__translate(const Vector3<T> &t, Matrix4<T> &out) {
+  inlining Matrix4<T>::__translate(t.x, t.y, t.z, out);
 }
 
 template <typename T>
-void Matrix4<T>::_scale(T sx, T sy, T sz, Matrix4<T> &out) {
-  inlining Matrix4<T>::_identity(out);
+void Matrix4<T>::__scale(T sx, T sy, T sz, Matrix4<T> &out) {
+  inlining Matrix4<T>::__identity(out);
   out.m00 = sx;
   out.m11 = sy;
   out.m22 = sz;
 }
 
 template <typename T>
-void Matrix4<T>::_scale(T s, Matrix4<T> &out) { Matrix4<T>::_scale(s, s, s, out); }
+void Matrix4<T>::__scale(T s, Matrix4<T> &out) { Matrix4<T>::__scale(s, s, s, out); }
 
 template <typename T>
-void Matrix4<T>::_scale(const Vector3<T> &s, Matrix4<T> &out) {
-  inlining Matrix4<T>::_scale(s.x, s.y, s.z, out);
+void Matrix4<T>::__scale(const Vector3<T> &s, Matrix4<T> &out) {
+  inlining Matrix4<T>::__scale(s.x, s.y, s.z, out);
 }
 
 template <typename T>
-void Matrix4<T>::_rotateX(T radians, Matrix4<T> &out) {
+void Matrix4<T>::__rotateX(T radians, Matrix4<T> &out) {
   T c;
   c = Math::cos(radians);
   T s;
   s = Math::sin(radians);
-  inlining Matrix4<T>::_identity(out);
+  inlining Matrix4<T>::__identity(out);
   out.m11 = c;
   out.m12 = -s;
   out.m21 = s;
@@ -303,12 +303,12 @@ void Matrix4<T>::_rotateX(T radians, Matrix4<T> &out) {
 }
 
 template <typename T>
-void Matrix4<T>::_rotateY(T radians, Matrix4<T> &out) {
+void Matrix4<T>::__rotateY(T radians, Matrix4<T> &out) {
   T c;
   c = Math::cos(radians);
   T s;
   s = Math::sin(radians);
-  inlining Matrix4<T>::_identity(out);
+  inlining Matrix4<T>::__identity(out);
   out.m00 = c;
   out.m02 = s;
   out.m20 = -s;
@@ -316,12 +316,12 @@ void Matrix4<T>::_rotateY(T radians, Matrix4<T> &out) {
 }
 
 template <typename T>
-void Matrix4<T>::_rotateZ(T radians, Matrix4<T> &out) {
+void Matrix4<T>::__rotateZ(T radians, Matrix4<T> &out) {
   T c;
   c = Math::cos(radians);
   T s;
   s = Math::sin(radians);
-  inlining Matrix4<T>::_identity(out);
+  inlining Matrix4<T>::__identity(out);
   out.m00 = c;
   out.m01 = -s;
   out.m10 = s;
@@ -329,15 +329,15 @@ void Matrix4<T>::_rotateZ(T radians, Matrix4<T> &out) {
 }
 
 template <typename T>
-void Matrix4<T>::_rotate(T radians, const Vector3<T> &axis, Matrix4<T> &out) {
+void Matrix4<T>::__rotate(T radians, const Vector3<T> &axis, Matrix4<T> &out) {
   Vector3<T> a;
-  inlining a = Vector3<T>::normalize(axis);
+  inlining a = Vector3<T>::_normalize(axis);
   T c;
   c = Math::cos(radians);
   T s;
   s = Math::sin(radians);
   T t = 1.0 - c;
-  inlining Matrix4<T>::_identity(out);
+  inlining Matrix4<T>::__identity(out);
   out.m00 = t * a.x * a.x + c;
   out.m01 = t * a.x * a.y - s * a.z;
   out.m02 = t * a.x * a.z + s * a.y;
@@ -350,11 +350,11 @@ void Matrix4<T>::_rotate(T radians, const Vector3<T> &axis, Matrix4<T> &out) {
 }
 
 template <typename T>
-void Matrix4<T>::_perspective(T fovY, T aspect, T zNear,
+void Matrix4<T>::__perspective(T fovY, T aspect, T zNear,
                            T zFar, Matrix4<T> &out) {
   T f;
   f = 1.0 / Math::tan(fovY * 0.5);
-  inlining Matrix4<T>::_zero(out);
+  inlining Matrix4<T>::__zero(out);
   out.m00 = f / aspect;
   out.m11 = f;
   out.m22 = zFar / (zNear - zFar);
@@ -363,10 +363,10 @@ void Matrix4<T>::_perspective(T fovY, T aspect, T zNear,
 }
 
 template <typename T>
-void Matrix4<T>::_orthographic(T left, T right, T bottom,
+void Matrix4<T>::__orthographic(T left, T right, T bottom,
                             T top, T zNear, T zFar,
                             Matrix4<T> &out) {
-  inlining Matrix4<T>::_identity(out);
+  inlining Matrix4<T>::__identity(out);
   out.m00 = 2.0 / (right - left);
   out.m11 = 2.0 / (top - bottom);
   out.m22 = 1.0 / (zNear - zFar);
@@ -376,16 +376,16 @@ void Matrix4<T>::_orthographic(T left, T right, T bottom,
 }
 
 template <typename T>
-void Matrix4<T>::_lookAt(const Vector3<T> &eye, const Vector3<T> &target,
+void Matrix4<T>::__lookAt(const Vector3<T> &eye, const Vector3<T> &target,
                       const Vector3<T> &up, Matrix4<T> &out) {
   Vector3<T> f;
-  inlining f = Vector3<T>::normalize(Vector3<T>::sub(target, eye));
+  inlining f = Vector3<T>::_normalize(Vector3<T>::_sub(target, eye));
   Vector3<T> s;
-  inlining s = Vector3<T>::normalize(Vector3<T>::cross(f, up));
+  inlining s = Vector3<T>::_normalize(Vector3<T>::_cross(f, up));
   Vector3<T> u;
-  inlining u = Vector3<T>::cross(s, f);
+  inlining u = Vector3<T>::_cross(s, f);
 
-  inlining Matrix4<T>::_identity(out);
+  inlining Matrix4<T>::__identity(out);
   out.m00 = s.x;
   out.m10 = s.y;
   out.m20 = s.z;
@@ -395,13 +395,13 @@ void Matrix4<T>::_lookAt(const Vector3<T> &eye, const Vector3<T> &target,
   out.m02 = -f.x;
   out.m12 = -f.y;
   out.m22 = -f.z;
-  inlining out.m03 = -Vector3<T>::dot(s, eye);
-  inlining out.m13 = -Vector3<T>::dot(u, eye);
-  inlining out.m23 = Vector3<T>::dot(f, eye);
+  inlining out.m03 = -Vector3<T>::_dot(s, eye);
+  inlining out.m13 = -Vector3<T>::_dot(u, eye);
+  inlining out.m23 = Vector3<T>::_dot(f, eye);
 }
 
 template <typename T>
-void Matrix4<T>::_transformPoint(const Matrix4<T> &m, const Vector3<T> &v,
+void Matrix4<T>::__transformPoint(const Matrix4<T> &m, const Vector3<T> &v,
                               Vector3<T> &out) {
   out.x = m.m00 * v.x + m.m01 * v.y + m.m02 * v.z + m.m03;
   out.y = m.m10 * v.x + m.m11 * v.y + m.m12 * v.z + m.m13;
@@ -409,13 +409,13 @@ void Matrix4<T>::_transformPoint(const Matrix4<T> &m, const Vector3<T> &v,
 }
 
 template <typename T>
-void Matrix4<T>::_determinant(const Matrix4<T> &a, T &out) {
+void Matrix4<T>::__determinant(const Matrix4<T> &a, T &out) {
   T s0 = a.m00 * a.m11 - a.m10 * a.m01;
-  T s1 = a.m00 * a.m12 - a.m20 * a.m02;
-  T s2 = a.m00 * a.m13 - a.m30 * a.m03;
-  T s3 = a.m01 * a.m12 - a.m20 * a.m11;
-  T s4 = a.m01 * a.m13 - a.m30 * a.m11;
-  T s5 = a.m02 * a.m13 - a.m30 * a.m12;
+  T s1 = a.m00 * a.m12 - a.m10 * a.m02;
+  T s2 = a.m00 * a.m13 - a.m10 * a.m03;
+  T s3 = a.m01 * a.m12 - a.m11 * a.m02;
+  T s4 = a.m01 * a.m13 - a.m11 * a.m03;
+  T s5 = a.m02 * a.m13 - a.m12 * a.m03;
   T c5 = a.m22 * a.m33 - a.m32 * a.m23;
   T c4 = a.m21 * a.m33 - a.m31 * a.m23;
   T c3 = a.m21 * a.m32 - a.m31 * a.m22;
@@ -426,12 +426,12 @@ void Matrix4<T>::_determinant(const Matrix4<T> &a, T &out) {
 }
 
 template <typename T>
-void Matrix4<T>::_trace(const Matrix4<T> &a, T &out) {
+void Matrix4<T>::__trace(const Matrix4<T> &a, T &out) {
   out = a.m00 + a.m11 + a.m22 + a.m33;
 }
 
 template <typename T>
-void Matrix4<T>::_equals(const Matrix4<T> &a, const Matrix4<T> &b, bool &out) {
+void Matrix4<T>::__equals(const Matrix4<T> &a, const Matrix4<T> &b, bool &out) {
   out = a.m00 == b.m00 && a.m01 == b.m01 && a.m02 == b.m02 && a.m03 == b.m03 &&
         a.m10 == b.m10 && a.m11 == b.m11 && a.m12 == b.m12 && a.m13 == b.m13 &&
         a.m20 == b.m20 && a.m21 == b.m21 && a.m22 == b.m22 && a.m23 == b.m23 &&
@@ -439,7 +439,7 @@ void Matrix4<T>::_equals(const Matrix4<T> &a, const Matrix4<T> &b, bool &out) {
 }
 
 template <typename T>
-void Matrix4<T>::_toArray(const Matrix4<T> &a, T *arr) {
+void Matrix4<T>::__toArray(const Matrix4<T> &a, T *arr) {
   int order =
       a._order == Math::Matrix::DEFAULT ? Math::Matrix::COLUMN_MAJOR : a._order;
   if (order == Math::Matrix::ROW_MAJOR) {
@@ -480,263 +480,263 @@ void Matrix4<T>::_toArray(const Matrix4<T> &a, T *arr) {
 }
 
 template <typename T>
-Matrix4<T> Matrix4<T>::sum(const Matrix4<T> &a, const Matrix4<T> &b) {
+Matrix4<T> Matrix4<T>::_sum(const Matrix4<T> &a, const Matrix4<T> &b) {
   Matrix4<T> out;
-  inlining Matrix4<T>::_sum(a, b, out);
+  inlining Matrix4<T>::__sum(a, b, out);
   return out;
 }
 
 template <typename T>
-Matrix4<T> Matrix4<T>::sub(const Matrix4<T> &a, const Matrix4<T> &b) {
+Matrix4<T> Matrix4<T>::_sub(const Matrix4<T> &a, const Matrix4<T> &b) {
   Matrix4<T> out;
-  inlining Matrix4<T>::_sub(a, b, out);
+  inlining Matrix4<T>::__sub(a, b, out);
   return out;
 }
 
 template <typename T>
-Matrix4<T> Matrix4<T>::mul(const Matrix4<T> &a, const Matrix4<T> &b) {
+Matrix4<T> Matrix4<T>::_mul(const Matrix4<T> &a, const Matrix4<T> &b) {
   Matrix4<T> out;
-  inlining Matrix4<T>::_mul(a, b, out);
+  inlining Matrix4<T>::__mul(a, b, out);
   return out;
 }
 
 template <typename T>
-Matrix4<T> Matrix4<T>::mul(const Matrix4<T> &a, T s) {
+Matrix4<T> Matrix4<T>::_mul(const Matrix4<T> &a, T s) {
   Matrix4<T> out;
-  inlining Matrix4<T>::_mul(a, s, out);
+  inlining Matrix4<T>::__mul(a, s, out);
   return out;
 }
 
 template <typename T>
-Vector4<T> Matrix4<T>::mul(const Matrix4<T> &a, const Vector4<T> &v) {
+Vector4<T> Matrix4<T>::_mul(const Matrix4<T> &a, const Vector4<T> &v) {
   Vector4<T> out;
-  inlining Matrix4<T>::_mul(a, v, out);
+  inlining Matrix4<T>::__mul(a, v, out);
   return out;
 }
 
 template <typename T>
-Matrix4<T> Matrix4<T>::div(const Matrix4<T> &a, T s) {
+Matrix4<T> Matrix4<T>::_div(const Matrix4<T> &a, T s) {
   Matrix4<T> out;
-  inlining Matrix4<T>::_div(a, s, out);
+  inlining Matrix4<T>::__div(a, s, out);
   return out;
 }
 
 template <typename T>
-Matrix4<T> Matrix4<T>::neg(const Matrix4<T> &a) {
+Matrix4<T> Matrix4<T>::_neg(const Matrix4<T> &a) {
   Matrix4<T> out;
-  inlining Matrix4<T>::_neg(a, out);
+  inlining Matrix4<T>::__neg(a, out);
   return out;
 }
 
 template <typename T>
-Matrix4<T> Matrix4<T>::transpose(const Matrix4<T> &a) {
+Matrix4<T> Matrix4<T>::_transpose(const Matrix4<T> &a) {
   Matrix4<T> out;
-  inlining Matrix4<T>::_transpose(a, out);
+  inlining Matrix4<T>::__transpose(a, out);
   return out;
 }
 
 template <typename T>
-Matrix4<T> Matrix4<T>::inverse(const Matrix4<T> &a) {
+Matrix4<T> Matrix4<T>::_inverse(const Matrix4<T> &a) {
   Matrix4<T> out;
-  inlining Matrix4<T>::_inverse(a, out);
+  inlining Matrix4<T>::__inverse(a, out);
   return out;
 }
 
 template <typename T>
-Matrix4<T> Matrix4<T>::identity() {
+Matrix4<T> Matrix4<T>::_identity() {
   Matrix4<T> out;
-  inlining Matrix4<T>::_identity(out);
+  inlining Matrix4<T>::__identity(out);
   return out;
 }
 
 template <typename T>
-Matrix4<T> Matrix4<T>::zero() {
+Matrix4<T> Matrix4<T>::_zero() {
   Matrix4<T> out;
-  inlining Matrix4<T>::_zero(out);
+  inlining Matrix4<T>::__zero(out);
   return out;
 }
 
 template <typename T>
-Matrix4<T> Matrix4<T>::translate(T tx, T ty, T tz) {
+Matrix4<T> Matrix4<T>::_translate(T tx, T ty, T tz) {
   Matrix4<T> out;
-  inlining Matrix4<T>::_translate(tx, ty, tz, out);
+  inlining Matrix4<T>::__translate(tx, ty, tz, out);
   return out;
 }
 
 template <typename T>
-Matrix4<T> Matrix4<T>::translate(const Vector3<T> &t) {
+Matrix4<T> Matrix4<T>::_translate(const Vector3<T> &t) {
   Matrix4<T> out;
-  inlining Matrix4<T>::_translate(t, out);
+  inlining Matrix4<T>::__translate(t, out);
   return out;
 }
 
 template <typename T>
-Matrix4<T> Matrix4<T>::scale(T sx, T sy, T sz) {
+Matrix4<T> Matrix4<T>::_scale(T sx, T sy, T sz) {
   Matrix4<T> out;
-  inlining Matrix4<T>::_scale(sx, sy, sz, out);
+  inlining Matrix4<T>::__scale(sx, sy, sz, out);
   return out;
 }
 
 template <typename T>
-Matrix4<T> Matrix4<T>::scale(T s) {
+Matrix4<T> Matrix4<T>::_scale(T s) {
   Matrix4<T> out;
-  inlining Matrix4<T>::_scale(s, out);
+  inlining Matrix4<T>::__scale(s, out);
   return out;
 }
 
 template <typename T>
-Matrix4<T> Matrix4<T>::scale(const Vector3<T> &s) {
+Matrix4<T> Matrix4<T>::_scale(const Vector3<T> &s) {
   Matrix4<T> out;
-  inlining Matrix4<T>::_scale(s, out);
+  inlining Matrix4<T>::__scale(s, out);
   return out;
 }
 
 template <typename T>
-Matrix4<T> Matrix4<T>::rotateX(T radians) {
+Matrix4<T> Matrix4<T>::_rotateX(T radians) {
   Matrix4<T> out;
-  inlining Matrix4<T>::_rotateX(radians, out);
+  inlining Matrix4<T>::__rotateX(radians, out);
   return out;
 }
 
 template <typename T>
-Matrix4<T> Matrix4<T>::rotateY(T radians) {
+Matrix4<T> Matrix4<T>::_rotateY(T radians) {
   Matrix4<T> out;
-  inlining Matrix4<T>::_rotateY(radians, out);
+  inlining Matrix4<T>::__rotateY(radians, out);
   return out;
 }
 
 template <typename T>
-Matrix4<T> Matrix4<T>::rotateZ(T radians) {
+Matrix4<T> Matrix4<T>::_rotateZ(T radians) {
   Matrix4<T> out;
-  inlining Matrix4<T>::_rotateZ(radians, out);
+  inlining Matrix4<T>::__rotateZ(radians, out);
   return out;
 }
 
 template <typename T>
-Matrix4<T> Matrix4<T>::rotate(T radians, const Vector3<T> &axis) {
+Matrix4<T> Matrix4<T>::_rotate(T radians, const Vector3<T> &axis) {
   Matrix4<T> out;
-  inlining Matrix4<T>::_rotate(radians, axis, out);
+  inlining Matrix4<T>::__rotate(radians, axis, out);
   return out;
 }
 
 template <typename T>
-Matrix4<T> Matrix4<T>::perspective(T fovY, T aspect, T zNear,
+Matrix4<T> Matrix4<T>::_perspective(T fovY, T aspect, T zNear,
                              T zFar) {
   Matrix4<T> out;
-  inlining Matrix4<T>::_perspective(fovY, aspect, zNear, zFar, out);
+  inlining Matrix4<T>::__perspective(fovY, aspect, zNear, zFar, out);
   return out;
 }
 
 template <typename T>
-Matrix4<T> Matrix4<T>::orthographic(T left, T right, T bottom,
+Matrix4<T> Matrix4<T>::_orthographic(T left, T right, T bottom,
                               T top, T zNear, T zFar) {
   Matrix4<T> out;
-  inlining Matrix4<T>::_orthographic(left, right, bottom, top, zNear, zFar, out);
+  inlining Matrix4<T>::__orthographic(left, right, bottom, top, zNear, zFar, out);
   return out;
 }
 
 template <typename T>
-Matrix4<T> Matrix4<T>::lookAt(const Vector3<T> &eye, const Vector3<T> &target,
+Matrix4<T> Matrix4<T>::_lookAt(const Vector3<T> &eye, const Vector3<T> &target,
                         const Vector3<T> &up) {
   Matrix4<T> out;
-  inlining Matrix4<T>::_lookAt(eye, target, up, out);
+  inlining Matrix4<T>::__lookAt(eye, target, up, out);
   return out;
 }
 
 template <typename T>
-Vector3<T> Matrix4<T>::transformPoint(const Matrix4<T> &m, const Vector3<T> &v) {
+Vector3<T> Matrix4<T>::_transformPoint(const Matrix4<T> &m, const Vector3<T> &v) {
   Vector3<T> out;
-  inlining Matrix4<T>::_transformPoint(m, v, out);
+  inlining Matrix4<T>::__transformPoint(m, v, out);
   return out;
 }
 
 template <typename T>
-T Matrix4<T>::determinant(const Matrix4<T> &a) {
+T Matrix4<T>::_determinant(const Matrix4<T> &a) {
   T out;
-  inlining Matrix4<T>::_determinant(a, out);
+  inlining Matrix4<T>::__determinant(a, out);
   return out;
 }
 
 template <typename T>
-T Matrix4<T>::trace(const Matrix4<T> &a) {
+T Matrix4<T>::_trace(const Matrix4<T> &a) {
   T out;
-  inlining Matrix4<T>::_trace(a, out);
+  inlining Matrix4<T>::__trace(a, out);
   return out;
 }
 
 template <typename T>
-bool Matrix4<T>::equals(const Matrix4<T> &a, const Matrix4<T> &b) {
+bool Matrix4<T>::_equals(const Matrix4<T> &a, const Matrix4<T> &b) {
   bool out;
-  inlining Matrix4<T>::_equals(a, b, out);
+  inlining Matrix4<T>::__equals(a, b, out);
   return out;
 }
 
 template <typename T>
-T *Matrix4<T>::toArray(const Matrix4<T> &a) {
+T *Matrix4<T>::_toArray(const Matrix4<T> &a) {
   T *arr = new T[16];
-  inlining Matrix4<T>::_toArray(a, arr);
+  inlining Matrix4<T>::__toArray(a, arr);
   return arr;
 }
 
 template <typename T>
 Matrix4<T> Matrix4<T>::operator+(const Matrix4<T> &o) const {
-  inlining return Matrix4<T>::sum(*this, o);
+  inlining return Matrix4<T>::_sum(*this, o);
 }
 template <typename T>
 Matrix4<T> Matrix4<T>::operator-(const Matrix4<T> &o) const {
-  inlining return Matrix4<T>::sub(*this, o);
+  inlining return Matrix4<T>::_sub(*this, o);
 }
 template <typename T>
 Matrix4<T> Matrix4<T>::operator*(const Matrix4<T> &o) const {
-  inlining return Matrix4<T>::mul(*this, o);
+  inlining return Matrix4<T>::_mul(*this, o);
 }
 template <typename T>
-Matrix4<T> Matrix4<T>::operator*(T s) const { inlining return Matrix4<T>::mul(*this, s); }
+Matrix4<T> Matrix4<T>::operator*(T s) const { inlining return Matrix4<T>::_mul(*this, s); }
 template <typename T>
 Vector4<T> Matrix4<T>::operator*(const Vector4<T> &v) const {
-  inlining return Matrix4<T>::mul(*this, v);
+  inlining return Matrix4<T>::_mul(*this, v);
 }
 template <typename T>
-Matrix4<T> Matrix4<T>::operator/(T s) const { inlining return Matrix4<T>::div(*this, s); }
+Matrix4<T> Matrix4<T>::operator/(T s) const { inlining return Matrix4<T>::_div(*this, s); }
 template <typename T>
-Matrix4<T> Matrix4<T>::operator-() const { inlining return Matrix4<T>::neg(*this); }
+Matrix4<T> Matrix4<T>::operator-() const { inlining return Matrix4<T>::_neg(*this); }
 
 template <typename T>
 Matrix4<T> &Matrix4<T>::operator+=(const Matrix4<T> &o) {
-  inlining Matrix4<T>::_sum(*this, o, *this);
+  inlining Matrix4<T>::__sum(*this, o, *this);
   return *this;
 }
 
 template <typename T>
 Matrix4<T> &Matrix4<T>::operator-=(const Matrix4<T> &o) {
-  inlining Matrix4<T>::_sub(*this, o, *this);
+  inlining Matrix4<T>::__sub(*this, o, *this);
   return *this;
 }
 
 template <typename T>
 Matrix4<T> &Matrix4<T>::operator*=(const Matrix4<T> &o) {
-  inlining Matrix4<T>::_mul(*this, o, *this);
+  inlining Matrix4<T>::__mul(*this, o, *this);
   return *this;
 }
 
 template <typename T>
 Matrix4<T> &Matrix4<T>::operator*=(T s) {
-  inlining Matrix4<T>::_mul(*this, s, *this);
+  inlining Matrix4<T>::__mul(*this, s, *this);
   return *this;
 }
 
 template <typename T>
 Matrix4<T> &Matrix4<T>::operator/=(T s) {
-  inlining Matrix4<T>::_div(*this, s, *this);
+  inlining Matrix4<T>::__div(*this, s, *this);
   return *this;
 }
 
 template <typename T>
 bool Matrix4<T>::operator==(const Matrix4<T> &o) const {
-  inlining return Matrix4<T>::equals(*this, o);
+  inlining return Matrix4<T>::_equals(*this, o);
 }
 
 template <typename T>
 bool Matrix4<T>::operator!=(const Matrix4<T> &o) const {
-  inlining return !Matrix4<T>::equals(*this, o);
+  inlining return !Matrix4<T>::_equals(*this, o);
 }
